@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette site Keveen</title>
+<meta name="description" content="Artisan du bâtiment : travail soigné, chantier propre, devis gratuit.">
+<!-- Base SEO (checklist github.com/marcobiedermann/search-engine-optimization) : remplacer VOTRE-DOMAINE.fr par le vrai domaine à la mise en ligne -->
+<meta name="robots" content="index,follow">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, maquette d'artisan à personnaliser en direct
+   IDEA panneau de chantier : jaune sécurité, gris béton, lettrage carré
+   PICTURE la galerie de photos de chantier, que Keveen remplit avec ses propres photos
+   COLOUR béton foncé #1d252c, blanc, jaune #f5c518
+   TYPE Archivo 800 + Inter
+   LAYOUT barre de personnalisation, puis le site : en-tête, accroche, galerie large, services, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12181d);--ink:light-dark(#1d252c,#eef1f3);--soft:light-dark(#5b6670,#a9b3bb);--panel:light-dark(#f1f3f4,#1b232a);--line:light-dark(#dde1e4,#2c3740);--yel:#f5c518;--dark:#1d252c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.band{padding-block:clamp(26px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tool{background:var(--yel);color:#1d252c;padding-block:18px}
+.tool p{margin:0 0 10px;font-size:15px}
+.tool .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.tool label{font-size:13px;font-weight:600;display:block}
+.tool input{width:100%;font:16px Inter,sans-serif;padding:9px 10px;border:1px solid #1d252c;border-radius:4px;background:#fff;color:#1d252c}
+.ph{background:color-mix(in srgb,var(--yel) 35%,transparent);border-bottom:2px dashed #b38f00;padding:0 3px}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:16px;border-bottom:1px solid var(--line)}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center}
+.logo i{width:26px;height:26px;background:var(--yel);clip-path:polygon(0 100%,50% 0,100% 100%)}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+nav a{color:var(--soft);text-decoration:none}
+.btn{display:inline-block;background:var(--yel);color:#1d252c;font-weight:600;text-decoration:none;padding:12px 20px;border:0;border-radius:4px;font-size:16px;cursor:pointer;min-height:44px}
+.hero{background:var(--dark);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);margin-bottom:14px}
+.hero p{color:#d5dbe0;font-size:18px;margin:0 0 22px}
+.hero .ph{color:#fff}
+.big{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#2a353e}
+.slot{position:relative;display:grid;place-items:center;text-align:center;color:#c8d0d6;font-size:15px;background:repeating-linear-gradient(45deg,#2a353e 0 18px,#253039 18px 36px);border:2px dashed #55626c;border-radius:6px;cursor:pointer;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot b{display:block;color:#fff;font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gal .slot{aspect-ratio:4/3}
+.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.card p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:28px;align-items:start}
+form{display:grid;gap:10px}
+form input,form textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.ok{background:#e8f6ec;color:#185a2c;border-radius:4px;padding:10px;font-size:15px}
+footer{background:var(--dark);color:#c8d0d6;font-size:14px}
+.end{background:var(--panel);border-top:4px solid var(--yel)}
+.end p{margin:6px 0 0;color:var(--soft);max-width:66ch}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="tool band"><div class="wrap">
+  <p><b>Maquette préparée pour Keveen.</b> Tapez vos infos et ajoutez vos photos de chantier : le site se met à jour en direct. Rien n'est envoyé ni enregistré, tout reste sur votre écran.</p>
+  <div class="g">
+    <div><label for="iN">Nom de l'entreprise</label><input id="iN" placeholder="ex. Berteletti Rénovation"></div>
+    <div><label for="iM">Votre métier</label><input id="iM" placeholder="ex. Maçonnerie, façades"></div>
+    <div><label for="iZ">Votre secteur</label><input id="iZ" placeholder="ex. Oyonnax et alentours"></div>
+    <div><label for="iT">Téléphone</label><input id="iT" placeholder="ex. 06 …"></div>
+    <div><label for="iF">Vos photos (jusqu'à 7)</label><input id="iF" type="file" accept="image/*" multiple></div>
+  </div>
+</div></section>
+
+<header class="band">
+  <div class="logo"><i></i><span data-k="N"></span></div>
+  <nav><a href="#chantiers">Chantiers</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1><span data-k="M"></span></h1>
+    <p>Travail soigné, chantier propre, devis gratuit. Intervention <span data-k="Z"></span>.</p>
+    <a class="btn" href="#contact">Demander un devis</a>
+  </div>
+  <label class="slot big" for="iF" data-i="0"><span><b>Votre plus belle photo de chantier</b>cliquez pour l'ajouter</span></label>
+</div></section>
+
+<section id="chantiers" class="band"><div class="wrap">
+  <h2>Nos chantiers en photos</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="services" class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Ce que nous faisons</h2>
+  <div class="serv">
+    <div class="card"><h3>Prestation 1</h3><p>À remplir avec vous : par exemple enduits, façades, maçonnerie.</p></div>
+    <div class="card"><h3>Prestation 2</h3><p>À remplir avec vous : une ligne simple, compréhensible par un particulier.</p></div>
+    <div class="card"><h3>Prestation 3</h3><p>À remplir avec vous : ce qui vous rapporte le plus de chantiers.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap two">
+  <div>
+    <h2>Contact</h2>
+    <p style="color:var(--soft)">Téléphone : <span data-k="T"></span><br>Secteur : <span data-k="Z"></span><br>Réponse rapide, devis gratuit.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:12px">Demande de devis</h3>
+    <form id="f"><input placeholder="Nom" required><input placeholder="Téléphone" required><textarea rows="3" placeholder="Votre projet"></textarea><button class="btn">Envoyer</button><div class="ok" id="ok" hidden>Sur le vrai site, la demande arrive directement par e-mail. (Maquette : rien n'est envoyé.)</div></form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span data-k="N"></span> · Mentions légales et SIRET sur le site final</div></footer>
+
+<section class="end band"><div class="wrap">
+  <h3>Votre site, en ligne en quelques jours, pour 90 €</h3>
+  <p>Une page à votre nom, vos photos, vos services, adaptée au téléphone. Vous validez d'abord, vous payez ensuite. Les zones surlignées en jaune sont celles qu'on remplit ensemble.</p>
+</div></section>
+
+<script>
+{
+const D={N:'Nom de votre entreprise',M:'Votre métier',Z:'dans votre secteur',T:'votre numéro'};
+const ids={N:'iN',M:'iM',Z:'iZ',T:'iT'};
+const up=()=>{for(const k in ids){const v=document.getElementById(ids[k]).value.trim();const val=k=='Z'&&v?v:v;document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{el.textContent=v||D[k];el.classList.toggle('ph',!v)})}};
+for(const k in ids)document.getElementById(ids[k]).addEventListener('input',up);
+/* SEO : titre Google = métier + secteur + nom */
+const seo=()=>{const g=i=>document.getElementById(i).value.trim();const t=[g('iM'),g('iZ')].filter(Boolean).join(' ');if(t){document.title=t+(g('iN')?' — '+g('iN'):'');document.querySelector('meta[name=description]').content=(g('iN')||'Artisan')+' : '+t+'. Travail soigné, devis gratuit'+(g('iT')?', '+g('iT'):'')+'.'}};
+for(const k in ids)document.getElementById(ids[k]).addEventListener('input',seo);
+up();
+const gal=document.getElementById('gal');
+gal.innerHTML=Array.from({length:6},(_,i)=>`<label class="slot" for="iF" data-i="${i+1}"><span><b>Photo de chantier ${i+1}</b>avant, pendant ou après</span></label>`).join('');
+document.getElementById('iF').addEventListener('change',e=>{
+  const fs=[...e.target.files].slice(0,7);
+  fs.forEach((file,i)=>{const s=document.querySelector(`.slot[data-i="${i}"]`);if(!s)return;const url=URL.createObjectURL(file);s.querySelector('img')?.remove();const im=document.createElement('img');im.src=url;im.alt='Photo de chantier';s.appendChild(im)});
+});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
+}
+</script>
+</body>
+</html>
