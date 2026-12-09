@@ -18,7 +18,7 @@
 <style>
 :root{--ink:#14110f;--ink2:#201b17;--or:#ff6a13;--or2:#ffb27a;--cr:#f6f0e6;--mut:#a89d90}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:'Figtree',sans-serif;font-size:18px;line-height:1.6;color:var(--cr);background:var(--ink)}
 h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
 .w{max-width:1040px;margin:0 auto;padding:0 22px}
@@ -47,7 +47,7 @@ a{color:inherit}
 .road:before{content:"";position:absolute;left:0;right:0;top:56px;height:6px;background:repeating-linear-gradient(90deg,#f6f0e6 0 46px,#0000 46px 100px);animation:go 1.2s linear infinite}
 @keyframes go{to{background-position:-100px 0}}
 .truck{position:absolute;right:6%;top:-70px;width:250px;max-width:46%}
-section{padding:80px 0}
+section{padding:80px 0;scroll-margin-top:76px}
 h2{font-size:clamp(40px,7vw,70px);margin-bottom:34px}
 h2 small{display:block;font-family:'Figtree';font-size:15px;letter-spacing:.2em;color:var(--or);margin-bottom:10px;text-transform:uppercase;font-weight:700}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px;background:#ffffff14;border-radius:18px;overflow:hidden}
@@ -86,7 +86,7 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:24px 22px 90px}
 <div class="road"><svg class="truck" viewBox="0 0 300 120" role="img" aria-label="Illustration d'une dépanneuse"><g fill="#f6f0e6"><rect x="10" y="62" width="150" height="10" rx="3"/><path d="M160 72V40h50l30 32z" fill="#ff6a13"/><rect x="176" y="46" width="30" height="20" fill="#14110f"/><path d="M20 62 L110 36" stroke="#f6f0e6" stroke-width="6"/><rect x="104" y="30" width="14" height="10" fill="#ffb27a"/></g><circle cx="60" cy="86" r="16" fill="#14110f" stroke="#f6f0e6" stroke-width="5"/><circle cx="130" cy="86" r="16" fill="#14110f" stroke="#f6f0e6" stroke-width="5"/><circle cx="210" cy="86" r="16" fill="#14110f" stroke="#f6f0e6" stroke-width="5"/><rect x="190" y="34" width="14" height="6" rx="2" fill="#ff6a13"><animate attributeName="opacity" values="1;.2;1" dur=".9s" repeatCount="indefinite"/></rect></svg></div>
 </header>
 
-<section><div class="w"><h2><small>Simple</small>Comment ça se passe</h2>
+<section id="etapes"><div class="w"><h2><small>Simple</small>Comment ça se passe</h2>
 <div class="steps">
 <div><b>1</b><h3>Vous appelez</h3><p>Le 04 74 77 90 99, à toute heure. Dites où vous êtes et ce qui se passe.</p></div>
 <div><b>2</b><h3>On vous rassure</h3><p>Vous êtes pris en charge dès l'appel.</p></div>
