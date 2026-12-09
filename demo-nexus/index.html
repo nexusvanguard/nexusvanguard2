@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démonstration NEXUS — exemple fictif (Fontaine Plomberie)</title>
+<meta name="description" content="Démonstration NEXUS avec une entreprise fictive : site vitrine, demande de devis, suivi et relances. Aucune donnée réelle.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--ink:#1d2328;--slate:#2c343b;--teal:#14877f;--teal-d:#0e6862;--sun:#f2a33a;--paper:#f6f4ef;--card:#fff;--line:#dcd8cf;--mut:#5c6770;--red:#b3392d;--grn:#2a7a3b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.demo-bar{background:var(--sun);color:#222;font-size:14px;padding:8px 14px;text-align:center;font-weight:600}
+header.top{background:var(--slate);color:#fff;padding:14px 16px}
+header.top .in{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:.2px}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.8}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav.tabs .in{max-width:980px;margin:auto;display:flex}
+nav.tabs button{flex:0 0 auto;border:0;background:none;padding:14px 16px;font:600 15px system-ui,sans-serif;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;min-height:48px}
+nav.tabs button[aria-selected=true]{color:var(--teal-d);border-bottom-color:var(--teal)}
+main{max-width:980px;margin:auto;padding:20px 16px 60px}
+section.pane{display:none}
+section.pane.on{display:block}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h1{font-size:28px}h2{font-size:23px;margin-top:6px}h3{font-size:17px}
+p{margin:0 0 12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.tag.real{background:#dff3e3;color:var(--grn)}
+.tag.sim{background:#fff0d6;color:#8a5a00}
+.tag.lvl{background:#e3f1f0;color:var(--teal-d)}
+.note{background:#fff8e8;border:1px solid #f0d9a5;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.price{font-size:26px;font-weight:800;color:var(--teal-d)}
+.price small{font-size:13px;font-weight:500;color:var(--mut)}
+ul.clean{padding-left:18px;margin:8px 0}
+ul.clean li{margin:3px 0}
+.hero{background:linear-gradient(135deg,#2c343b,#14877f);color:#fff;border-radius:16px;padding:26px 20px;margin-bottom:16px}
+.hero p{max-width:560px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 18px;font:700 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.pri{background:var(--sun);color:#222}
+.btn.sec{background:var(--teal);color:#fff}
+.btn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+.btn:disabled{opacity:.55;cursor:wait}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal svg{display:block;width:100%;height:auto}
+.gal figcaption{font-size:13px;padding:8px 10px;color:var(--mut)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px system-ui,sans-serif;padding:12px;border:1px solid #b9b5ab;border-radius:10px;background:#fff}
+textarea{min-height:110px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{margin-top:14px;padding:12px;border-radius:10px;font-weight:600}
+.msg.ok{background:#dff3e3;color:#1f5d2d}.msg.ko{background:#fbe3df;color:#8c2b20}
+.row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;display:grid;gap:4px}
+.row .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.row .meta{font-size:14px;color:var(--mut)}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.st.hot{background:#fbe3df;color:var(--red)}.st.pro{background:#e3f1f0;color:var(--teal-d)}.st.inf{background:#eceae4;color:#444}
+.st.snt{background:#e6ecf8;color:#2b4a8a}.st.rel{background:#fff0d6;color:#8a5a00}.st.acc{background:#dff3e3;color:var(--grn)}
+.mail{background:#fff;border:1px dashed #9aa;border-radius:10px;padding:12px;font-size:15px;white-space:pre-wrap;margin:8px 0}
+.small{font-size:13px;color:var(--mut)}
+footer{max-width:980px;margin:auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-left:38px;position:relative;margin:10px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;text-align:center;line-height:28px}
+</style>
+</head>
+<body>
+<div class="demo-bar">DÉMONSTRATION — entreprise FICTIVE, données inventées. Ne saisissez aucune vraie donnée personnelle.</div>
+<header class="top"><div class="in">
+  <div class="logo">Fontaine Plomberie &amp; Chauffage <small>Exemple fictif présenté par NEXUS</small></div>
+  <div class="small" style="color:#d8e4e3">Parcours de 5 minutes · 6 étapes</div>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="Étapes de la démonstration"><div class="in">
+  <button role="tab" aria-selected="true" data-t="offres">1. Les 3 offres</button>
+  <button role="tab" aria-selected="false" data-t="site">2. Site vitrine</button>
+  <button role="tab" aria-selected="false" data-t="devis">3. Demande de devis</button>
+  <button role="tab" aria-selected="false" data-t="suivi">4. Suivi des demandes</button>
+  <button role="tab" aria-selected="false" data-t="ia">5. Qualification</button>
+  <button role="tab" aria-selected="false" data-t="relance">6. Devis et relances</button>
+</div></nav>
+<main>
+
+<!-- OFFRES -->
+<section class="pane on" id="p-offres">
+  <h1>Ce que NEXUS peut préparer pour un artisan</h1>
+  <p>Trois niveaux. Chaque étape de cette démonstration est marquée <span class="tag real">FONCTIONNEL</span> (ça marche vraiment) ou <span class="tag sim">SIMULÉ</span> (exemple pour montrer l'idée, rien n'est réellement envoyé).</p>
+  <div class="note"><b>Prix = hypothèses commerciales à tester</b>, pas des tarifs définitifs. Aucun résultat n'est garanti (ni nombre de clients, ni place sur Google).</div>
+  <div class="grid g3">
+    <div class="card"><span class="tag lvl">Offre 1</span><h3>NEXUS Présence</h3>
+      <div class="price">149 € <small>(hypothèse)</small></div>
+      <ul class="clean"><li>Site vitrine adapté au téléphone</li><li>Services, zone d'intervention</li><li>Bouton d'appel</li><li>Bases de référencement</li></ul>
+      <p class="small">Dans cette démo : étape 2.</p></div>
+    <div class="card"><span class="tag lvl">Offre 2</span><h3>NEXUS Acquisition</h3>
+      <div class="price">290 à 349 € <small>(hypothèse)</small></div>
+      <ul class="clean"><li>Tout Présence</li><li>Formulaire de demande de devis</li><li>Demandes centralisées dans un tableau</li><li>Notification à l'artisan</li></ul>
+      <p class="small">Dans cette démo : étapes 3 et 4.</p></div>
+    <div class="card"><span class="tag lvl">Offre 3</span><h3>NEXUS Automatisation</h3>
+      <div class="price">dès 490 € <small>sur devis (hypothèse)</small></div>
+      <ul class="clean"><li>Tout Acquisition</li><li>Tri assisté des demandes</li><li>Suivi des devis et rappels</li><li>Relance toujours validée par l'artisan</li></ul>
+      <p class="small">Dans cette démo : étapes 5 et 6 (simulées). Offre à construire selon le besoin réel du client.</p></div>
+  </div>
+  <p style="margin-top:16px"><button class="btn sec" data-go="site">Commencer la visite →</button></p>
+</section>
+
+<!-- SITE -->
+<section class="pane" id="p-site">
+  <h2>Le site vitrine <span class="tag real">FONCTIONNEL</span></h2>
+  <p class="small">Ce que voit le client de l'artisan, sur téléphone comme sur ordinateur. Exemple fictif.</p>
+  <div class="hero">
+    <h1>Plombier-chauffagiste à Vallonnet</h1>
+    <p>Dépannage, salle de bain, chaudière. Devis gratuit et réponse rapide. (Texte d'exemple.)</p>
+    <p><a class="btn pri" href="#" onclick="return false">Appeler (exemple, pas de vrai numéro)</a> <button class="btn ghost" style="background:#fff" data-go="devis">Demander un devis</button></p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Services</h3><ul class="clean"><li>Dépannage fuite et chauffe-eau</li><li>Installation de salle de bain</li><li>Entretien et remplacement de chaudière</li></ul></div>
+    <div class="card"><h3>Zone d'intervention</h3><p>Vallonnet et communes voisines dans un rayon de 25 km. (Commune inventée.)</p></div>
+  </div>
+  <h3 style="margin-top:18px">Réalisations <span class="tag sim">ILLUSTRATIONS</span></h3>
+  <div class="gal">
+    <figure><svg viewBox="0 0 200 120" role="img" aria-label="Illustration salle de bain"><rect width="200" height="120" fill="#dcebea"/><rect x="20" y="60" width="90" height="40" rx="14" fill="#fff" stroke="#14877f" stroke-width="3"/><circle cx="150" cy="40" r="16" fill="#f2a33a"/><rect x="140" y="56" width="20" height="44" fill="#2c343b"/></svg><figcaption>Salle de bain — illustration, pas une vraie réalisation</figcaption></figure>
+    <figure><svg viewBox="0 0 200 120" role="img" aria-label="Illustration chaudière"><rect width="200" height="120" fill="#f3e8d6"/><rect x="60" y="14" width="80" height="92" rx="8" fill="#fff" stroke="#2c343b" stroke-width="3"/><circle cx="100" cy="46" r="14" fill="#14877f"/><rect x="78" y="76" width="44" height="10" fill="#f2a33a"/></svg><figcaption>Chaudière — illustration, pas une vraie réalisation</figcaption></figure>
+    <figure><svg viewBox="0 0 200 120" role="img" aria-label="Illustration tuyauterie"><rect width="200" height="120" fill="#e6e9ee"/><path d="M10 90H80V40H150V90H190" fill="none" stroke="#2c343b" stroke-width="10"/><path d="M10 90H80V40H150V90H190" fill="none" stroke="#14877f" stroke-width="4"/></svg><figcaption>Tuyauterie — illustration, pas une vraie réalisation</figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:12px">Mentions légales du vrai site : nom, SIRET, adresse, hébergeur, données personnelles. Ici : exemple fictif sans valeur.</p>
+</section>
+
+<!-- DEVIS -->
+<section class="pane" id="p-devis">
+  <h2>Demande de devis <span class="tag real">FORMULAIRE FONCTIONNEL</span></h2>
+  <div class="note"><b>Ce qui est réel :</b> le formulaire envoie vraiment les informations saisies vers un récepteur de test NEXUS (Make). <b>Ce qui est simulé :</b> aucun artisan n'est prévenu et personne ne vous répondra. Écrivez un exemple inventé, pas vos vraies coordonnées.</div>
+  <form id="f" novalidate autocomplete="off">
+    <label for="nom">Nom (inventé)</label><input id="nom" name="nom" maxlength="80" required>
+    <label for="contact">Téléphone ou e-mail (inventé)</label><input id="contact" name="contact" maxlength="80" required>
+    <label for="ville">Commune</label><input id="ville" name="ville" maxlength="60" required>
+    <label for="type">Type de demande</label>
+    <select id="type" name="type"><option>Fuite / dépannage</option><option>Salle de bain</option><option>Chaudière ou chauffage</option><option>Autre</option></select>
+    <label for="message">Votre demande</label><textarea id="message" name="message" maxlength="600" required placeholder="Exemple : fuite sous l'évier depuis ce matin, pouvez-vous venir demain ?"></textarea>
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+    <label class="chk"><input type="checkbox" id="ok" required><span>J'accepte que ces informations soient transmises au récepteur de test de cette démonstration. Elles servent uniquement à la démonstration, sans prospection. Contact pour les retirer : indiqué par la personne qui vous a présenté cette page.</span></label>
+    <p style="margin-top:14px"><button class="btn sec" type="submit" id="send">Envoyer la demande</button></p>
+    <div id="res" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- SUIVI -->
+<section class="pane" id="p-suivi">
+  <h2>Suivi des demandes <span class="tag sim">SIMULÉ</span></h2>
+  <p class="small">Dans la vraie offre, chaque demande arrive dans un tableau (Google Sheets du client) et l'artisan reçoit un e-mail. Ici : exemples inventés. Votre demande de l'étape 3 s'ajoute en haut, sur votre appareil seulement.</p>
+  <div id="list"></div>
+</section>
+
+<!-- IA -->
+<section class="pane" id="p-ia">
+  <h2>Qualification des demandes <span class="tag sim">SIMULÉ</span></h2>
+  <div class="note"><b>Simulation :</b> ici aucune IA n'est appelée. Ce sont de simples règles de démonstration (mots-clés). Dans l'offre 3, une IA pourrait proposer ce tri, et l'artisan garderait toujours la décision.</div>
+  <label for="t">Écrivez une demande d'exemple</label>
+  <textarea id="t" placeholder="Ex : Fuite importante dans la cuisine, pouvez-vous venir aujourd'hui ? Je suis à Vallonnet.">Fuite importante dans la cuisine, pouvez-vous venir aujourd'hui ? Je suis à Vallonnet.</textarea>
+  <p><button class="btn sec" id="qual">Voir le tri proposé</button></p>
+  <div id="qres"></div>
+</section>
+
+<!-- RELANCE -->
+<section class="pane" id="p-relance">
+  <h2>Devis et relances <span class="tag sim">SIMULÉ</span></h2>
+  <p class="small">Principe : l'outil repère un devis sans réponse et prépare un message. <b>L'artisan relit et valide : rien ne part tout seul.</b></p>
+  <div class="row"><div class="top"><span>M. Exemple · devis 1 280 € · remplacement chaudière</span><span class="st rel">Sans réponse depuis 6 jours</span></div><div class="meta">Envoyé le 03/12 (date fictive)</div></div>
+  <div class="mail" id="draft">Bonjour M. Exemple,
+
+Je me permets de revenir vers vous au sujet du devis du 3 décembre pour votre chaudière. Avez-vous eu le temps de le regarder ? Je reste disponible si vous avez des questions.
+
+Cordialement,
+Fontaine Plomberie (exemple fictif)</div>
+  <p><button class="btn sec" id="val">Valider et envoyer</button> <button class="btn ghost" id="mod">Modifier</button> <button class="btn ghost" id="skip">Ne pas relancer</button></p>
+  <div id="rres"></div>
+  <p class="small">Une seule relance proposée, jamais d'envoi sans validation, désinscription possible. Respect des règles de prospection et de données personnelles à vérifier pour chaque client.</p>
+</section>
+</main>
+<footer>Démonstration NEXUS. Entreprise, personnes, prix de l'artisan et réalisations fictifs. Les prix des offres NEXUS sont des hypothèses à tester. Aucun cookie, aucun suivi, aucune ressource externe.</footer>
+
+<script>
+(function(){
+var HOOK="https://hook.eu1.make.com/ujrbcd4gsa7s5v56h7jqtcsg7m0eyn9e";
+var $=function(s){return document.querySelector(s)};
+function show(t){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});
+ document.querySelectorAll('nav.tabs button').forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on);if(on&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})});
+ window.scrollTo(0,0);if(t==='suivi')render();}
+document.querySelectorAll('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go)})});
+
+/* qualification simulée : règles simples */
+function qualify(txt){
+ var s=txt.toLowerCase(),r={cat:'Information',cls:'inf',delai:'non précisé',ville:'non précisée',action:'Répondre sous 2 jours avec les informations demandées.'};
+ if(/fuite|inond|panne|urgent|aujourd|ce matin|plus d'eau|d[ée]g[âa]t/.test(s)){r.cat='Urgente';r.cls='hot';r.delai='immédiat';r.action='Rappeler dès que possible (alerte à l\'artisan).';}
+ else if(/devis|salle de bain|r[ée]nov|installer|installation|remplac|chaudi[èe]re/.test(s)){r.cat='Projet';r.cls='pro';r.delai='à confirmer';r.action='Proposer une visite ou demander photos et dimensions.';}
+ var m=txt.match(/(?:à|a|sur|vers)\s+([A-ZÉÈ][\wÀ-ÿ-]+)/);if(m)r.ville=m[1];
+ var d=s.match(/demain|aujourd'hui|cette semaine|lundi|mardi|mercredi|jeudi|vendredi|week-end/);if(d)r.delai=d[0];
+ return r;}
+function qhtml(r){return '<div class="row"><div class="top"><span>Résultat proposé</span><span class="st '+r.cls+'">'+r.cat+'</span></div><div class="meta">Commune repérée : '+esc(r.ville)+' · Délai : '+esc(r.delai)+'</div><div>Action suggérée : '+esc(r.action)+'</div><div class="small">Simulation par règles simples. L\'artisan décide.</div></div>';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+$('#qual').addEventListener('click',function(){$('#qres').innerHTML=qhtml(qualify($('#t').value||''))});
+
+/* suivi simulé + demande locale */
+var SEED=[
+ {n:'Mme Exemple',v:'Vallonnet',m:'Chauffe-eau qui fuit depuis ce matin',s:'Urgente',c:'hot',e:'À rappeler'},
+ {n:'M. Test',v:'Les Prés',m:'Devis pour une salle de bain complète',s:'Projet',c:'pro',e:'Devis à envoyer'},
+ {n:'Mme Modèle',v:'Vallonnet',m:'Quel est votre tarif de déplacement ?',s:'Information',c:'inf',e:'Répondre'},
+ {n:'M. Exemple',v:'Saint-Fictif',m:'Remplacement de chaudière',s:'Projet',c:'pro',e:'Devis envoyé le 03/12'}];
+function mine(){try{return JSON.parse(localStorage.getItem('nx_demo')||'[]')}catch(e){return[]}}
+function render(){var all=mine().concat(SEED);$('#list').innerHTML=all.map(function(x){return '<div class="row"><div class="top"><span>'+esc(x.n)+' · '+esc(x.v)+(x.mine?' <span class="tag real">votre demande</span>':'')+'</span><span class="st '+x.c+'">'+esc(x.s)+'</span></div><div>'+esc(x.m)+'</div><div class="meta">État : '+esc(x.e)+'</div></div>'}).join('');}
+
+/* formulaire réel */
+var last=0;
+$('#f').addEventListener('submit',function(ev){
+ ev.preventDefault();var res=$('#res');
+ var f=ev.target,nom=f.nom.value.trim(),ct=f.contact.value.trim(),vi=f.ville.value.trim(),ms=f.message.value.trim();
+ if(f.site_web.value){res.className='msg ok';res.textContent='Merci.';return}
+ if(!nom||!ct||!vi||!ms){res.className='msg ko';res.textContent='Merci de remplir tous les champs.';return}
+ if(!$('#ok').checked){res.className='msg ko';res.textContent='Merci de cocher la case d\'accord pour la démonstration.';return}
+ if(Date.now()-last<20000){res.className='msg ko';res.textContent='Patientez quelques secondes avant un nouvel envoi.';return}
+ var btn=$('#send');btn.disabled=true;res.className='';res.textContent='Envoi en cours…';
+ var body=new URLSearchParams({source:'demo-nexus-fictif',nom:nom,contact:ct,ville:vi,type:f.type.value,message:ms,envoye_le:new Date().toISOString()});
+ var q=qualify(ms+' '+f.type.value);
+ fetch(HOOK,{method:'POST',body:body}).then(function(r){
+   if(!r.ok)throw new Error('http '+r.status);
+   last=Date.now();
+   var l=mine();l.unshift({n:nom,v:vi,m:ms,s:q.cat,c:q.cls,e:'Reçue (démonstration)',mine:true});localStorage.setItem('nx_demo',JSON.stringify(l.slice(0,5)));
+   res.className='msg ok';res.innerHTML='Demande bien reçue par le récepteur de test. <button type="button" class="btn ghost" id="seeit" style="margin-left:6px">Voir dans le suivi →</button>';
+   $('#seeit').addEventListener('click',function(){show('suivi')});f.reset();
+ }).catch(function(){res.className='msg ko';res.textContent='L\'envoi n\'a pas pu être confirmé. Rien n\'est enregistré de votre côté. Réessayez plus tard.';}).then(function(){btn.disabled=false});
+});
+
+/* relance simulée */
+$('#val').addEventListener('click',function(){$('#rres').innerHTML='<div class="msg ok">Simulation : le message aurait été envoyé après votre validation. Rien n\'est parti.</div>'});
+$('#skip').addEventListener('click',function(){$('#rres').innerHTML='<div class="msg ok">Relance annulée. L\'artisan garde toujours la main.</div>'});
+$('#mod').addEventListener('click',function(){var d=$('#draft');d.contentEditable='true';d.focus();$('#rres').innerHTML='<div class="msg ok">Vous pouvez modifier le texte avant de valider.</div>'});
+render();
+})();
+</script>
+</body>
+</html>
