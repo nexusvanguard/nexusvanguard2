@@ -119,13 +119,15 @@ footer{padding:44px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <section id="commande"><div class="wrap">
 <div class="card" style="padding:40px">
 <h2 style="text-align:center">Commander ou demander une maquette</h2>
-<p class="sub" style="margin:0 auto 26px;text-align:center">Remplissez, copiez le message préparé, envoyez-le par Messenger. Nous répondons vite.</p>
+<p class="sub" style="margin:0 auto 18px;text-align:center">Le plus simple, écrivez-nous directement. Ou remplissez le formulaire, il prépare le message pour vous.</p>
+<div class="btns" style="justify-content:center;margin-bottom:28px"><a class="btn p" href="https://m.me/61597447318925" rel="noopener" target="_blank">Écrire sur Messenger</a><a class="btn s" href="mailto:nexuschantier@gmail.com?subject=Demande%20Nexus">Écrire par e-mail</a></div>
 <form id="f">
 <label>Service<select id="s"><option>Site d'une page</option><option>Fiche Google Business</option><option>Nettoyage de fichiers produits</option><option>Autre demande (devis)</option></select></label>
-<div class="two"><label>Nom de l'entreprise<input id="n" required placeholder="Ex. Dupont Serrurerie"></label><label>Ville<input id="v" required placeholder="Ex. Bellegarde"></label></div>
+<div class="two"><label>Nom de l'entreprise<input id="n" required placeholder="Ex. Dupont Serrurerie"></label><label>Ville<input id="v" required placeholder="Ex. Mende"></label></div>
 <label>Téléphone<input id="t" placeholder="Pour vous rappeler"></label>
 <label>Votre besoin en une phrase<textarea id="m" rows="3" placeholder="Ex. Je n'ai pas de site et je veux être trouvé sur Google"></textarea></label>
-<button class="btn p" type="submit">Préparer mon message</button>
+<button class="btn p" type="submit">Copier le message et ouvrir Messenger</button>
+<button class="btn s" type="button" id="em">Envoyer ce message par e-mail</button>
 <p class="note" id="o"></p>
 </form>
 </div></div></section>
@@ -147,6 +149,7 @@ var o=document.getElementById('o');
 function go(){window.open('https://m.me/61597447318925','_blank');o.textContent='Message copié. Collez-le dans la conversation Messenger de NEXUS Vanguard qui vient de s\'ouvrir.'}
 if(navigator.clipboard){navigator.clipboard.writeText(msg).then(go,function(){o.textContent=msg})}else{o.textContent=msg}
 });
+document.getElementById('em').addEventListener('click',function(){var f=document.getElementById('f');if(!f.reportValidity())return;var msg='Bonjour, je souhaite : '+s.value+'\nEntreprise : '+n.value+'\nVille : '+v.value+(t.value?'\nTéléphone : '+t.value:'')+(m.value?'\nBesoin : '+m.value:'');location.href='mailto:nexuschantier@gmail.com?subject='+encodeURIComponent('Demande Nexus : '+s.value)+'&body='+encodeURIComponent(msg)});
 </script>
 </body>
 </html>
