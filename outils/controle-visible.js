@@ -20,7 +20,7 @@
     vus[cle] = 1; vus[type] = (vus[type] || 0) + 1;
     R.push({ type, texte, y: e ? y(e) : 0, e });
   };
-  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|01 23 45 67 89|il s.agit d.un texte de paragraphe|^nouveau paragraphe|[eé]crivez votre l[eé]gende|chez wix, nous|info@monsite|example\.com|votre-?(domaine|site)\.(fr|com)|city skyline|\[nom de l|slide title|write your caption|je suis un t[eé]moignage|description de l.élément de la liste/i;
+  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|01 23 45 67 89|il s.agit d.un texte de paragraphe|^nouveau paragraphe|[eé]crivez votre l[eé]gende|chez wix, nous|info@monsite|example\.com|votre-?(domaine|site)\.(fr|com)|city skyline|\[nom de l|slide title|write your caption|je suis un t[eé]moignage|description de l.élément de la liste|555-555-5555|mailservice\.com|servicedemessagerie\.com/i;
   const ANGLAIS = /^(read more|learn more|get in touch|our blog|our team|our services|contact us|get a quote|view more|load more|about us|search for:?|button|leave a reply|send message|subscribe)$/i;
   const TEL = /(?:\+33 ?|0)[1-9](?:[ .-]?\d{2}){4}/;
   const tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT);
@@ -45,6 +45,15 @@
   const deb = D.documentElement.scrollWidth - W;
   if (deb > 8) note('la page deborde a droite', deb + ' px', null);
   if (telVu && !D.querySelector('a[href^="tel:"]')) note('telephone non cliquable', telVu.t, telVu.e);
+  for (const a of D.querySelectorAll('a[href]')) {
+    if (!visible(a)) continue;
+    const h = a.getAttribute('href').trim(), nom = (a.innerText.trim() || a.getAttribute('aria-label') || 'icone').replace(/\s+/g, ' ').slice(0, 25);
+    if (/^tel:/i.test(h)) {
+      const c = decodeURIComponent(h.slice(4)).replace(/[^\d+]/g, '');
+      if (c.replace('+', '').length < 9 || /^\+?0+$|^\+?(\d)\1+$|^555|123456789?0?$|12345678$/.test(c)) note('bouton d appel vers un faux numero', nom + ' -> ' + h.slice(4, 24), a);
+    } else if (/^mailto:.*(mailservice|servicedemessagerie|example\.|exemple\.|monsite|mysite|votre)/i.test(h)) note('faux e-mail', h, a);
+    else if (/(facebook|twitter|x|instagram|linkedin|youtube)\.com\/(wix\w*|\?|#|@|$)/i.test(h)) note('icone reseau social vers la mauvaise page', h, a);
+  }
   [...D.images].filter(i => i.complete && !i.naturalWidth && i.getAttribute('src') && visible(i)).slice(0, 3)
     .forEach(i => note('image cassee', i.alt || i.src.split('/').pop(), i));
   if (!D.querySelector('meta[name=viewport]')) note('pas adapte au telephone', 'balise viewport absente', null);
