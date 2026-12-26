@@ -6,12 +6,22 @@
   const visible = e => {
     if (!e) return false;
     const b = e.getBoundingClientRect(), s = getComputedStyle(e);
-    return b.height > 1 && b.width > 1 && s.visibility !== 'hidden' && s.display !== 'none';
+    if (b.height <= 1 || b.width <= 1 || s.visibility === 'hidden' || s.display === 'none') return false;
+    let o = 1;
+    for (let p = e; p && o > 0.1; p = p.parentElement) o *= +getComputedStyle(p).opacity;
+    return o > 0.1;
   };
   const y = e => Math.round(e.getBoundingClientRect().top + scrollY);
-  const note = (type, texte, e) => R.push({ type, texte: String(texte).replace(/\s+/g, ' ').slice(0, 70), y: e ? y(e) : 0, e });
-  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|01 23 45 67 89|il s.agit d.un texte de paragraphe|^nouveau paragraphe|[eé]crivez votre l[eé]gende|chez wix, nous|info@monsite|example\.com|votre-?(domaine|site)\.(fr|com)/i;
-  const ANGLAIS = /^(read more|learn more|get in touch|our blog|our team|our services|contact us|get a quote|view more|load more|about us|search for:?|leave a reply|send message|subscribe)$/i;
+  const vus = {};
+  const note = (type, texte, e) => {
+    texte = String(texte).replace(/\s+/g, ' ').slice(0, 70);
+    const cle = type + texte;
+    if (vus[cle] || (vus[type] || 0) >= 4) return;
+    vus[cle] = 1; vus[type] = (vus[type] || 0) + 1;
+    R.push({ type, texte, y: e ? y(e) : 0, e });
+  };
+  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|01 23 45 67 89|il s.agit d.un texte de paragraphe|^nouveau paragraphe|[eé]crivez votre l[eé]gende|chez wix, nous|info@monsite|example\.com|votre-?(domaine|site)\.(fr|com)|city skyline|\[nom de l|slide title|write your caption|je suis un t[eé]moignage|description de l.élément de la liste/i;
+  const ANGLAIS = /^(read more|learn more|get in touch|our blog|our team|our services|contact us|get a quote|view more|load more|about us|search for:?|button|leave a reply|send message|subscribe)$/i;
   const TEL = /(?:\+33 ?|0)[1-9](?:[ .-]?\d{2}){4}/;
   const tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT);
   let n, telVu = null;
