@@ -10,7 +10,7 @@
   };
   const y = e => Math.round(e.getBoundingClientRect().top + scrollY);
   const note = (type, texte, e) => R.push({ type, texte: String(texte).replace(/\s+/g, ' ').slice(0, 70), y: e ? y(e) : 0, e });
-  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|example\.com|votre-?(domaine|site)\.(fr|com)/i;
+  const DEMO = /lorem ipsum|john doe|jane doe|john smith|votre contenu va ici|ajoutez votre titre|add your heading|your content goes here|votre texte ici|je suis un paragraphe|cliquez ici pour ajouter|page d.exemple|sample page|hello world!?$|bonjour tout le monde|bienvenue (sur|dans) wordpress|ajoutez une br[eè]ve description|titre de la diapositive|mots max|name surname|un site utilisant wordpress|12 34 56 78|01 23 45 67 89|il s.agit d.un texte de paragraphe|^nouveau paragraphe|[eé]crivez votre l[eé]gende|chez wix, nous|info@monsite|example\.com|votre-?(domaine|site)\.(fr|com)/i;
   const ANGLAIS = /^(read more|learn more|get in touch|our blog|our team|our services|contact us|get a quote|view more|load more|about us|search for:?|leave a reply|send message|subscribe)$/i;
   const TEL = /(?:\+33 ?|0)[1-9](?:[ .-]?\d{2}){4}/;
   const tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT);
@@ -40,7 +40,7 @@
   if (!D.querySelector('meta[name=viewport]')) note('pas adapte au telephone', 'balise viewport absente', null);
   const ro = D.querySelector('meta[name=robots]');
   if (ro && /noindex/i.test(ro.content)) note('page cachee a Google', ro.content, null);
-  if (/^(accueil|home|wordpress|mon site|index)\b/i.test(D.title.trim()) || !D.title.trim()) note('titre Google faible', D.title || '(vide)', null);
+  if (/^(accueil|home|wordpress|mon ?site|index)\b/i.test(D.title.trim()) || !D.title.trim()) note('titre Google faible', D.title || '(vide)', null);
   window.__voir = i => { const x = R[i]; if (x && x.e) x.e.scrollIntoView({ block: 'center' }); return x ? x.texte : null; };
   return JSON.stringify({ u: location.host, t: D.title.slice(0, 60), h1: [...D.querySelectorAll('h1')].filter(visible).map(h => h.innerText.replace(/\s+/g, ' ').slice(0, 60)).slice(0, 2), r: R.slice(0, 9).map((x, i) => i + ' ' + x.type + ' : ' + x.texte + ' @' + x.y) });
 })()
