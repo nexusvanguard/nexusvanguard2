@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relancer ses factures impayées : outil gratuit | NEXUS</title>
+<meta name="description" content="Ajoutez vos factures en attente. L'outil vous dit qui relancer aujourd'hui et prépare le message. Gratuit, sans compte, tout reste sur votre appareil.">
+<link rel="canonical" href="https://nexusvanguard.github.io/nexusvanguard2/nexus/outils/qui-relancer/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="NEXUS"><meta property="og:title" content="Qui relancer aujourd'hui ?"><meta property="og:description" content="Ajoutez vos factures en attente. L'outil dit qui relancer et prépare le message. Gratuit, sans compte."><meta property="og:url" content="https://nexusvanguard.github.io/nexusvanguard2/nexus/outils/qui-relancer/">
+<meta property="og:image" content="https://nexusvanguard.github.io/nexusvanguard2/nexus/og/qui-relancer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0f1b2d;--mute:#566073;--bg:#fafaf7;--card:#fff;--line:#e3e0d6;--accent:#2759e0;--soft:#eaf0ff;--late:#b3261e;--ok:#1b6e45}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding:0 max(18px,3vw)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:15px;color:var(--mute)}
+.logo{font:700 24px Fraunces,Georgia,serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.logo b{color:var(--accent)}
+h1{font:700 clamp(32px,5vw,50px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h2{font:700 24px/1.2 Fraunces,Georgia,serif;letter-spacing:-.015em}
+.hero{padding:14px 0 26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero p{color:var(--mute);margin-top:12px;max-width:56ch}
+.due{text-align:right}.due b{display:block;font:700 clamp(34px,4.6vw,48px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}.due span{color:var(--mute);font-size:15px}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+.ex{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:15px}
+.grp{font-size:15px;font-weight:700;color:var(--mute);margin:22px 0 8px}.grp:first-child{margin-top:0}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:10px;cursor:pointer}
+.f:hover{border-color:var(--ink)}.f[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.f b{font-size:18px;overflow-wrap:anywhere}.f .m{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.f .m,.f small:last-child{text-align:right}
+.f small{font-size:15px;color:var(--mute)}.f .l{color:var(--late);font-weight:700}.f.p b,.f.p .m{color:var(--mute);text-decoration:line-through}
+.side{position:sticky;top:18px;background:var(--ink);color:#fff;border-radius:24px;padding:26px}
+.side p{color:#c3ccdc;margin-top:6px}.side textarea{width:100%;min-height:190px;margin:18px 0 14px;font:inherit;line-height:1.5;color:var(--ink);background:#fff;border:0;border-radius:18px 18px 18px 5px;padding:18px;resize:vertical}
+.bt{display:flex;flex-wrap:wrap;gap:10px}
+button.b,a.b{font:700 15px/1.2 Manrope,system-ui,sans-serif;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;padding:13px 19px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.b.x,a.b.x{background:var(--accent);border-color:var(--accent);color:#fff}
+.side .b:hover{background:#fff;color:var(--ink)}.side .b.x:hover{background:#3f6df0;color:#fff}
+.sep{border-top:1px solid #34435c;margin:20px 0 16px}.lien{background:none;border:0;color:inherit;font:700 15px Manrope,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;cursor:pointer}
+form{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:26px 0 0}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:500 16px Manrope,system-ui,sans-serif;width:100%;min-height:48px;padding:11px 13px;border:1.5px solid #c9c5b8;border-radius:12px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #7fa0ff;outline-offset:2px}
+.note{font-size:15px;color:var(--mute);margin-top:12px}.vide{border:1.5px dashed #c9c5b8;border-radius:16px;padding:22px;color:var(--mute)}
+.bas{border-top:1px solid var(--line);margin-top:54px;padding:34px 0 46px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.bas p{color:var(--mute);margin-top:8px;max-width:60ch}.bas a:not(.b){color:var(--accent);font-weight:700}.bas .b{margin-top:16px;color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border:1px solid #46556f;border-radius:999px;padding:6px 10px 6px 20px;display:flex;gap:10px;align-items:center;font-size:15px;max-width:calc(100vw - 32px);z-index:9}#toast[hidden]{display:none}
+@media(max-width:820px){.hero,.main,.bas{grid-template-columns:minmax(0,1fr)}.hero{gap:16px}.due{text-align:left}.side{position:static;padding:22px;border-radius:20px;order:2}.main{gap:0}.g{display:contents}#liste{order:1;margin-bottom:12px}#fo{order:3}.g>.note{order:4}.side textarea{min-height:230px}}
+@media(max-width:480px){.ch{grid-template-columns:minmax(0,1fr)}.top span{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a class="logo" href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">Nexus<b>.</b></a><span>Gratuit, sans compte</span></div>
+<div class="hero"><div><h1 id="titre">Qui relancer aujourd'hui ?</h1><p>Ajoutez vos factures en attente. Vous voyez qui relancer, et le message est déjà écrit.</p></div><div class="due"><b id="total">0 €</b><span id="tlab">en attente de paiement</span></div></div>
+<div class="ex" id="ex" hidden><span>Ces factures sont des exemples inventés.</span><button class="lien" id="vider" type="button" style="padding:4px">Les effacer et mettre les miennes</button></div>
+<div class="main"><div class="g"><div id="liste"></div>
+<form id="fo"><h2>Ajouter une facture</h2><div class="ch">
+<label for="i-c">Client<input id="i-c" maxlength="60" required autocomplete="off"></label>
+<label for="i-m">Montant en euros<input id="i-m" inputmode="decimal" maxlength="12" required placeholder="850" autocomplete="off"></label>
+<label for="i-d">À payer avant le<input id="i-d" type="date" required></label>
+<label for="i-r">Numéro de facture<input id="i-r" maxlength="30" placeholder="facultatif" autocomplete="off"></label>
+<label for="i-t">Ce client est<select id="i-t"><option value="part">un particulier</option><option value="pro">un professionnel</option></select></label>
+<label for="i-n">Déjà relancé ?<select id="i-n"><option value="0">Jamais</option><option value="1">Une fois</option><option value="2">Deux fois ou plus</option></select></label></div>
+<button class="b x">Ajouter</button> <span id="err" role="alert" class="note"></span></form>
+<p class="note">Rien n'est envoyé. Vos factures restent dans ce navigateur, sur cet appareil. Si vous videz le navigateur, elles disparaissent. <button class="lien" id="csv" type="button" style="padding:0">Garder une copie pour Excel</button></p>
+</div><section class="side" id="side" aria-live="polite"></section></div>
+<div class="bas"><div><h2>D'où vient ce rythme</h2><p>Un rappel avant la date, puis trois messages de plus en plus fermes : c'est notre conseil, pas une règle officielle. Entre professionnels, la loi prévoit des pénalités de retard et 40 € de frais par facture payée en retard. Ils doivent figurer sur votre facture. <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23211" target="_blank" rel="noopener">Voir la page officielle</a></p></div>
+<div><h2>Une autre tâche vous prend du temps ?</h2><p>On construit des petits outils comme celui-ci, à partir de votre façon de travailler. Racontez-nous ce que vous refaites chaque semaine.</p><a class="b x" href="https://nexusvanguard.github.io/nexusvanguard2/nexus/#commande">Raconter ma tâche</a></div></div>
+</div>
+<div id="toast" role="status" hidden><span id="tt"></span><button class="lien" id="annuler" type="button" style="padding:8px 10px">Annuler</button></div>
+<script>{
+const $=i=>document.getElementById(i),K='nexus-relance-1',J=864e5;
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const S=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return S(d)};
+const auj=()=>S(new Date());
+const ecart=(a,b)=>Math.round((D(a)-D(b))/J);
+const long=s=>D(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ');
+const eu=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const jr=n=>n+(n>1?' jours':' jour');
+let E={f:[],ex:false},sel=null,avant=null,tm;
+const exemples=()=>{const t=auj();return[
+{id:'a',c:'Mme Garnier',m:1240,d:plus(t,-12),r:'F-118',t:'part',n:2,l:plus(t,-7)},
+{id:'b',c:'SCI des Tanneurs',m:3480,d:plus(t,-4),r:'F-121',t:'pro',n:0,l:''},
+{id:'c',c:'M. Belkacem',m:560,d:plus(t,4),r:'F-124',t:'part',n:0,l:''},
+{id:'d',c:'Boulangerie Morel',m:890,d:plus(t,19),r:'F-126',t:'pro',n:0,l:''}]};
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.f))E=x;else E={f:exemples(),ex:true}}catch(e){E={f:exemples(),ex:true}}
+const garde=()=>{try{localStorage.setItem(K,JSON.stringify(E))}catch(e){}};
+// étape : 0 rappel avant la date, 1 oubli, 2 question, 3 dernier message, 4 courrier
+const pas=f=>f.n===0&&auj()>f.d?1:f.n;
+const quand=f=>{const p=pas(f);if(p===0)return plus(f.d,-5);if(p===1){const a=plus(f.d,1);return f.l&&plus(f.l,3)>a?plus(f.l,3):a}return plus(f.l||auj(),p===2?7:8)};
+const NOM=['Rappel avant la date','Premier message, sans reproche','Deuxième message, une vraie question','Dernier message avant le courrier','Passer au courrier'];
+const AIDE=['Un retard est parfois un simple oubli. Prévenir avant évite de réclamer après.','On parle d\'oubli. Le client peut répondre sans perdre la face.','Un silence cache parfois un désaccord ou un manque d\'argent. Demandez lequel.','Une date claire et une suite annoncée. N\'annoncez que ce que vous ferez vraiment.','Trois messages sans effet, un quatrième ne changera rien. Envoyez une mise en demeure par courrier recommandé, avec la facture en copie.'];
+const texte=f=>{const p=pas(f),fa='la facture'+(f.r?' '+f.r:'')+' de '+eu(f.m),re=ecart(auj(),f.d);
+if(p===0)return`Bonjour ${f.c}, petit rappel, ${fa} est à régler avant le ${long(f.d)}. Vous avez tout ce qu'il vous faut ?`;
+if(p===1)return`Bonjour ${f.c}, ${fa} était à régler le ${long(f.d)}. C'est peut-être un oubli. Vous pouvez me dire quand partira le paiement ?`;
+if(p===2)return`Bonjour ${f.c}, je reviens vers vous pour ${fa}, en retard de ${jr(Math.max(re,1))}. Il y a un souci avec le travail ou avec la facture ? Si c'est une question de date, dites-moi laquelle vous arrange.`;
+if(p===3)return`Bonjour ${f.c}, sans paiement ni réponse d'ici le ${long(plus(auj(),8))}, je vous enverrai une mise en demeure par courrier recommandé pour ${fa}.${f.t==='pro'?' Les pénalités de retard et les 40 € de frais prévus par la loi s\'y ajouteront.':''} Je préfère qu'on règle ça simplement. Vous pouvez me répondre aujourd'hui ?`;
+return`Madame, Monsieur,\n\n${fa[0].toUpperCase()+fa.slice(1)}, à régler avant le ${long(f.d)}, reste impayée malgré mes messages.\n\nJe vous mets en demeure de payer ${eu(f.m)} sous 8 jours à compter de la réception de ce courrier. À défaut, je saisirai le tribunal compétent.\n\nCordialement`};
+const etat=f=>{const r=ecart(auj(),f.d);return r>0?`<small class="l">${jr(r)} de retard</small>`:r===0?'<small class="l">à payer aujourd\'hui</small>':`<small>à payer le ${long(f.d)}</small>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function dire(t){$('tt').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,7000)}
+function agir(t,fn){avant=JSON.stringify(E);fn();garde();vue();dire(t);$('annuler').hidden=false}
+function vue(){
+const t=auj(),ou=E.f.filter(f=>!f.p),A=ou.filter(f=>quand(f)<=t).sort((a,b)=>a.d<b.d?-1:1),B=ou.filter(f=>quand(f)>t).sort((a,b)=>quand(a)<quand(b)?-1:1),P=E.f.filter(f=>f.p);
+$('titre').textContent=!E.f.length?'Qui relancer aujourd\'hui ?':A.length?`${A.length} client${A.length>1?'s':''} à relancer aujourd'hui`:'Personne à relancer aujourd\'hui';
+$('total').textContent=eu(ou.reduce((s,f)=>s+f.m,0));
+const re=ou.filter(f=>f.d<t).reduce((s,f)=>s+f.m,0);$('tlab').textContent='en attente'+(re?`, dont ${eu(re)} en retard`:' de paiement');
+$('ex').hidden=!E.ex;
+if(!E.f.some(f=>f.id===sel))sel=(A[0]||B[0]||{}).id||null;
+const li=(f,x)=>`<button type="button" class="f${f.p?' p':''}" data-id="${esc(f.id)}" aria-pressed="${f.id===sel}"><b>${esc(f.c)}</b><span class="m">${eu(f.m)}</span>${f.p?`<small>payée le ${long(f.p)}</small>`:etat(f)}<small>${x}</small></button>`;
+$('liste').innerHTML=(A.length?'<p class="grp">Aujourd\'hui</p>'+A.map(f=>li(f,['à prévenir','1er message','2e message','dernier message','courrier'][Math.min(pas(f),4)])).join(''):'')+(B.length?'<p class="grp">Plus tard</p>'+B.map(f=>li(f,'le '+long(quand(f)))).join(''):'')+(P.length?'<p class="grp">Payées</p>'+P.map(f=>li(f,'')).join(''):'')||'<p class="vide">Aucune facture pour l\'instant. Ajoutez la première juste en dessous.</p>';
+cote()}
+function cote(){const f=E.f.find(x=>x.id===sel),s=$('side');
+if(!f){s.innerHTML='<h2>Le message apparaîtra ici</h2><p>Dès que vous ajoutez une facture, la page choisit le bon ton et la bonne date.</p>';return}
+if(f.p){s.innerHTML=`<h2>${esc(f.c)} a payé</h2><p>${eu(f.m)}, le ${long(f.p)}.</p><div class="sep"></div><button class="lien" data-a="sup">Retirer de la liste</button>`;return}
+const p=Math.min(pas(f),4),tot=quand(f)>auj();
+s.innerHTML=`<h2>${esc(f.c)}</h2><p><b style="color:#fff">${NOM[p]}.</b> ${AIDE[p]}</p>${tot?`<p>Attendez le ${long(quand(f))}. Le message est prêt.</p>`:''}<textarea id="msg" aria-label="Message à envoyer"></textarea><div class="bt"><button class="b x" data-a="cop">Copier</button>${p<4?'<a class="b" id="sms">Par SMS</a><a class="b" id="mail">Par e-mail</a>':''}</div><div class="sep"></div><div class="bt"><button class="b" data-a="env">${p<4?'C\'est envoyé':'Courrier parti'}</button><button class="b" data-a="pay">C'est payé</button><button class="lien" data-a="sup">Retirer</button></div>`;
+const z=$('msg');z.value=texte(f);const lien=()=>{if(!$('sms'))return;$('sms').href='sms:?&body='+encodeURIComponent(z.value);$('mail').href='mailto:?subject='+encodeURIComponent('Facture'+(f.r?' '+f.r:''))+'&body='+encodeURIComponent(z.value)};lien();z.oninput=lien}
+$('liste').onclick=e=>{const b=e.target.closest('.f');if(!b)return;sel=b.dataset.id;vue();if(innerWidth<=820)$('side').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('side').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=E.f.find(x=>x.id===sel);if(!f)return;const a=b.dataset.a;
+if(a==='cop'){const z=$('msg');try{await navigator.clipboard.writeText(z.value)}catch(x){z.select();document.execCommand('copy')}b.textContent='Copié';setTimeout(()=>b.textContent='Copier',1800)}
+if(a==='env')agir('Noté. Prochaine date calculée.',()=>{f.n=Math.min(pas(f)+1,4);f.l=auj()});
+if(a==='pay')agir('Facture payée.',()=>{f.p=auj();sel=null});
+if(a==='sup')agir('Facture retirée.',()=>{E.f=E.f.filter(x=>x!==f);sel=null})};
+$('annuler').onclick=()=>{if(avant){E=JSON.parse(avant);avant=null;garde();vue()}$('toast').hidden=true};
+$('vider').onclick=()=>{agir('Exemples effacés.',()=>{E={f:[],ex:false};sel=null});$('i-c').focus()};
+$('fo').onsubmit=e=>{e.preventDefault();const m=Number($('i-m').value.replace(/[\s€\u202f\u00a0]/g,'').replace(',','.'));
+if(!(m>0)){$('err').textContent='Le montant doit être un nombre, par exemple 850 ou 850,50.';$('i-m').focus();return}
+$('err').textContent='';const n=+$('i-n').value,f={id:'f'+Date.now(),c:$('i-c').value.trim(),m,d:$('i-d').value,r:$('i-r').value.trim(),t:$('i-t').value,n:n?n+1:0,l:n?plus(auj(),-8):''};if(!f.c)return;
+agir('Facture ajoutée.',()=>{if(E.ex)E={f:[],ex:false};E.f.push(f);sel=f.id});$('fo').reset()};
+$('csv').onclick=()=>{const q=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},L=[['Client','Montant','À payer avant le','Facture','Type','Messages envoyés','Dernier message','Payée le'],...E.f.map(f=>[f.c,String(f.m).replace('.',','),f.d,f.r,f.t==='pro'?'professionnel':'particulier',f.n,f.l,f.p||''])].map(r=>r.map(q).join(';')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L],{type:'text/csv'}));a.download='factures-a-relancer.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+vue()}</script>
+</body>
+</html>
