@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devis à relancer, exemple | NEXUS Vanguard</title>
+<meta name="description" content="Chaque matin, la liste des devis à relancer, avec le message déjà écrit.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#122027;--mute:#56656c;--bg:#f2f5f4;--card:#fff;--line:#d8e0dd;--acc:#0f766e;--soft:#e1f1ee;--late:#b42318;--ok:#166534}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 max(18px,2.6vw)}
+.ban{background:var(--ink);color:#dce7e4;font-size:15px}.ban .w{padding-top:10px;padding-bottom:10px}
+.haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 30px;margin-top:26px}
+h1{font:700 clamp(30px,4.2vw,46px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:-.02em}
+.haut p{color:var(--mute);margin-top:8px;max-width:58ch}
+.som{text-align:right}.som b{display:block;font:700 clamp(30px,3.6vw,40px)/1 Outfit,system-ui,sans-serif}.som span{color:var(--mute);font-size:15px}
+h2{font:700 21px/1.2 Outfit,system-ui,sans-serif}
+.n{font-variant-numeric:tabular-nums}
+.zone{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:26px;align-items:start;margin:26px 0 30px}
+.grp{font-size:14px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}.grp:first-child{margin-top:0}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;cursor:pointer}
+.dv:hover{border-color:var(--acc)}.dv[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.dv b{font-weight:700;overflow-wrap:anywhere}.dv .m{font-weight:700;text-align:right;white-space:nowrap}.dv small{color:var(--mute);font-size:14px}.dv small:last-child{text-align:right}.dv .r{color:var(--late);font-weight:600}
+.dv.fin b,.dv.fin .m{color:var(--mute)}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:16px}
+.pan .q{color:var(--mute);margin-top:4px}
+.eta{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 10px;font-size:15px}.eta b{color:var(--acc)}
+textarea{width:100%;min-height:172px;font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);border:1.5px solid #b9c6c2;border-radius:12px;padding:12px;resize:vertical}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;color:inherit}
+.b{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:11px 17px;min-height:46px}
+.b:hover{background:var(--ink);color:#fff}.b.x{background:var(--acc);border-color:var(--acc);color:#fff}.b.x:hover{filter:brightness(.92)}
+.bt{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.sep{border-top:1px solid var(--line);margin:18px 0 12px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select{font:500 16px Inter,system-ui,sans-serif;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #b9c6c2;border-radius:10px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #6f9bff;outline-offset:2px}
+.ajout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.err{color:var(--late);font-weight:600;font-size:15px;margin-left:8px}
+.bilan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.bilan div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mute);font-size:15px}.bilan b{display:block;font:700 26px/1.2 Outfit,system-ui,sans-serif;color:var(--ink)}
+.pied{border-top:1px solid var(--line);padding:24px 0 46px;color:var(--mute);display:grid;gap:8px}.pied p{max-width:76ch}.pied a{color:var(--acc);font-weight:700}
+#dit{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:5}#dit:empty{display:none}
+@media(max-width:1000px){.zone{grid-template-columns:minmax(0,1fr)}.pan{position:static}.ch,.bilan{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.dv small:last-child{grid-column:1/-1;text-align:left}.som{text-align:left}.ch{grid-template-columns:minmax(0,1fr)}.pan,.ajout{padding:16px}.bilan b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="ban"><div class="w">Exemple préparé pour une entreprise de rénovation. Clients et montants inventés, rien n'est envoyé.</div></div>
+<main class="w">
+<div class="haut"><div><h1 id="titre">Devis à relancer</h1><p>Chaque matin, la page sort les devis à relancer. Le message est déjà écrit, il reste à l'envoyer et à cliquer sur « Relancé ».</p></div><div class="som"><b class="n" id="som"></b><span id="soml"></span></div></div>
+<div class="zone"><div id="liste"></div>
+<aside class="pan" id="pan" aria-live="polite"></aside></div>
+<form class="ajout" id="fo" novalidate><h2>Ajouter un devis envoyé</h2><div class="ch">
+<label for="i-c">Client<input id="i-c" maxlength="50" autocomplete="off" placeholder="Mme Lambert"></label>
+<label for="i-t">Travaux<input id="i-t" maxlength="50" autocomplete="off" placeholder="la salle de bains"></label>
+<label for="i-m">Montant TTC<input id="i-m" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="8 500"></label>
+<label for="i-d">Envoyé le<input id="i-d" type="date"></label></div>
+<button class="b x" type="submit">Ajouter</button><span class="err" id="err" role="alert"></span></form>
+<div class="bilan" id="bilan"></div>
+<footer class="pied"><p>Le rythme proposé est un message 3 jours après l'envoi, un deuxième à 10 jours et un dernier à 21 jours. Ensuite le devis passe « sans suite ». Ce rythme se règle selon votre façon de travailler.</p><p>Dans une vraie version, les devis arrivent tout seuls depuis votre logiciel ou votre boîte mail, et la liste du matin peut vous être envoyée par e-mail. Ici, tout reste dans cette page et rien n'est envoyé.</p><p>Exemple fait par Idris TOUCHE, <a href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">NEXUS Vanguard</a>.</p></footer>
+</main>
+<div id="dit" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const S=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=s=>{const[a,m,j]=s.split('-').map(Number);return new Date(a,m-1,j,12)};
+const auj=S(new Date()),plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return S(d)},ecart=(a,b)=>Math.round((D(a)-D(b))/864e5);
+const long=s=>D(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er '),eur=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\s/g,'\u00a0')+'\u00a0€',jr=n=>n+(n>1?' jours':' jour');
+const RY=[3,10,21],NOM=['Premier message','Deuxième message','Dernier message'],AIDE=["Une simple vérification. Beaucoup de devis restent sans réponse parce qu'ils sont arrivés au mauvais moment.","Une vraie question. Un client qui hésite a souvent un point qui le bloque, le prix, le délai ou un détail du devis.","On laisse une porte ouverte. Une réponse, même un non, vous aide à remplir le planning."];
+let L=[{id:1,c:'Mme Keller',t:'la salle de bains',m:11840,d:plus(auj,-3),n:0},{id:2,c:'M. et Mme Roux',t:'la cuisine',m:18900,d:plus(auj,-10),n:1},{id:3,c:'M. Lorentz',t:'le ravalement de façade',m:24600,d:plus(auj,-21),n:2},{id:4,c:'M. Weber',t:"l'isolation des combles",m:6350,d:plus(auj,-4),n:0},
+{id:5,c:'Mme Haas',t:'la peinture du séjour',m:3200,d:plus(auj,-6),n:1},{id:6,c:'M. Dubois',t:"l'extension",m:47500,d:plus(auj,-1),n:0},{id:7,c:'Mme Martin',t:'les fenêtres',m:9800,d:plus(auj,-26),n:2,ok:plus(auj,-18)},{id:8,c:'M. Schmitt',t:'la terrasse',m:7400,d:plus(auj,-17),n:1,non:'Trop cher',le:plus(auj,-9)},{id:9,c:'Mme Petit',t:'la douche à l\'italienne',m:5600,d:plus(auj,-12),n:1,ok:plus(auj,-5)}],sel=null,id=10;
+const pro=v=>v.ok||v.non||v.ss?null:plus(v.d,RY[Math.min(v.n,2)]),enc=v=>!(v.ok||v.non||v.ss);
+const sal=c=>c.replace(/^M\. et Mme /,'Monsieur et Madame ').replace(/^Mme /,'Madame ').replace(/^M\. /,'Monsieur ');
+const de=t=>/^le /i.test(t)?'du '+t.slice(3):/^les /i.test(t)?'des '+t.slice(4):'de '+t;
+const texte=v=>{if(v.n===0)return`Bonjour ${sal(v.c)}, je voulais m'assurer que vous avez bien reçu notre devis pour ${v.t}. Vous avez pu le regarder ?`;
+ if(v.n===1)return`Bonjour ${sal(v.c)}, je reviens vers vous pour le devis ${de(v.t)} envoyé le ${long(v.d)}. Est-ce qu'il y a un point à revoir ou une question avant de vous décider ?`;
+ return`Bonjour ${sal(v.c)}, dernier petit message pour le devis ${de(v.t)}. Si le projet est reporté ou confié à quelqu'un d'autre, dites-le moi simplement, ça m'aide à organiser le planning.`};
+function dit(t){$('#dit').textContent=t;clearTimeout(dit.t);dit.t=setTimeout(()=>$('#dit').textContent='',3600)}
+function vue(){const A=L.filter(v=>enc(v)&&pro(v)<=auj).sort((a,b)=>b.m-a.m),B=L.filter(v=>enc(v)&&pro(v)>auj).sort((a,b)=>pro(a)<pro(b)?-1:1),F=L.filter(v=>!enc(v)).sort((a,b)=>(b.ok||b.le||'')<(a.ok||a.le||'')?-1:1);
+ $('#titre').textContent=A.length?A.length+(A.length>1?' devis à relancer':' devis à relancer')+" aujourd'hui":"Aucun devis à relancer aujourd'hui";
+ $('#som').textContent=eur(A.reduce((s,v)=>s+v.m,0));$('#soml').textContent='à relancer aujourd\'hui, '+eur(L.filter(enc).reduce((s,v)=>s+v.m,0))+' en attente en tout';
+ if(!L.some(v=>v.id===sel))sel=(A[0]||B[0]||{}).id||null;
+ const it=(v,x,cl)=>{const b=el('button',null,'dv'+(enc(v)?'':' fin'));b.type='button';b.setAttribute('aria-pressed',v.id===sel);b.append(el('b',v.c+', '+v.t),el('span',eur(v.m),'m n'),el('small','envoyé le '+long(v.d)),el('small',x,cl||''));b.onclick=()=>{sel=v.id;vue();if(innerWidth<1001)$('#pan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};return b};
+ const o=[];if(A.length){o.push(el('p',"Aujourd'hui",'grp'));A.forEach(v=>{const r=ecart(auj,pro(v));o.push(it(v,NOM[Math.min(v.n,2)].toLowerCase()+(r>0?', '+jr(r)+' de retard':''),r>0?'r':''))})}
+ if(B.length){o.push(el('p','Plus tard','grp'));B.forEach(v=>o.push(it(v,'le '+long(pro(v)))))}
+ if(F.length){o.push(el('p','Réponses','grp'));F.forEach(v=>o.push(it(v,v.ok?'accepté le '+long(v.ok):v.non?'refusé, '+v.non.toLowerCase():'sans suite')))}
+ $('#liste').replaceChildren(...o);pan();bilan()}
+function pan(){const P=$('#pan'),v=L.find(x=>x.id===sel);P.replaceChildren();if(!v){P.append(el('h2','Le message apparaîtra ici'),el('p','Ajoutez un devis, la page calcule la date de relance et prépare le message.','q'));return}
+ P.append(el('h2',v.c),el('p',v.t[0].toUpperCase()+v.t.slice(1)+', '+eur(v.m)+', envoyé le '+long(v.d)+'.','q'));
+ if(!enc(v)){P.append(el('p',v.ok?'Accepté le '+long(v.ok)+'.':v.non?'Refusé. Raison notée, '+v.non.toLowerCase()+'.':'Classé sans suite.','eta'));const b=el('button','Remettre en attente','b');b.type='button';b.onclick=()=>{delete v.ok;delete v.non;delete v.ss;vue()};P.append(b);return}
+ const k=Math.min(v.n,2),q=pro(v),e=el('p',null,'eta');e.append(el('b',NOM[k]+'. '),document.createTextNode(AIDE[k]+(q>auj?' À envoyer le '+long(q)+'.':'')));P.append(e);
+ const z=el('textarea');z.setAttribute('aria-label','Message à envoyer');z.value=texte(v);P.append(z);
+ const bt=el('div',null,'bt'),c=el('button','Copier','b x');c.type='button';c.onclick=async()=>{try{await navigator.clipboard.writeText(z.value)}catch(x){z.select();document.execCommand('copy')}c.textContent='Copié';setTimeout(()=>c.textContent='Copier',1800)};
+ const r=el('button','Relancé','b');r.type='button';r.onclick=()=>{if(v.n>=2){v.ss=auj;dit('Dernier message envoyé. Le devis passe sans suite si rien ne vient.')}else{v.n++;dit('Noté. Prochaine relance le '+long(pro(v))+'.')}vue()};bt.append(c,r);P.append(bt,el('div',null,'sep'));
+ const b2=el('div',null,'bt'),ok=el('button','Accepté','b');ok.type='button';ok.onclick=()=>{v.ok=auj;vue();dit('Bravo. Devis accepté.')};
+ const lab=el('label','Refusé, pour quelle raison ?'),s=el('select');s.id='raison';lab.htmlFor='raison';['Choisir','Trop cher','Délai trop long','Autre entreprise choisie','Projet reporté'].forEach(x=>s.append(el('option',x)));s.onchange=()=>{if(s.selectedIndex>0){v.non=s.value;v.le=auj;vue();dit('Raison notée.')}};lab.append(s);
+ b2.append(ok);P.append(b2,el('div',null,'sep'),lab)}
+function bilan(){const M=L.filter(v=>ecart(auj,v.d)<=31),A=M.filter(v=>v.ok),R=M.filter(v=>v.ok||v.non||v.ss),c=[['Devis envoyés ce mois',String(M.length)],['Acceptés',A.length+' sur '+R.length+' réponses'],['Montant accepté',eur(A.reduce((s,v)=>s+v.m,0))],['Raison de refus la plus fréquente',(()=>{const k={};M.filter(v=>v.non).forEach(v=>k[v.non]=(k[v.non]||0)+1);const t=Object.entries(k).sort((a,b)=>b[1]-a[1])[0];return t?t[0]:'Aucune'})()]];
+ $('#bilan').replaceChildren(...c.map(([a,b])=>{const d=el('div',a);d.append(el('b',b,'n'));return d}))}
+$('#i-d').value=auj;$('#i-d').max=auj;
+$('#fo').onsubmit=e=>{e.preventDefault();const m=Number($('#i-m').value.replace(/[\s€\u202f\u00a0]/g,'').replace(',','.')),c=$('#i-c').value.trim(),t=$('#i-t').value.trim(),d=$('#i-d').value;let x='';
+ if(!c)x='Indiquez le client.';else if(!t)x='Indiquez les travaux.';else if(!(m>0))x='Le montant doit être un nombre, par exemple 8500.';else if(!d||d>auj)x="La date d'envoi doit être aujourd'hui ou avant.";$('#err').textContent=x;if(x)return;
+ L.push({id:id,c,t,m,d,n:0});sel=id++;$('#fo').reset();$('#i-d').value=auj;vue();dit('Devis ajouté. Première relance le '+long(plus(d,3))+'.')};
+vue();
+</script>
+</body>
+</html>
