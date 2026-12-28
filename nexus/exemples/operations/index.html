@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi des opérations, exemple pour Impulso | NEXUS Vanguard</title>
+<meta name="description" content="Un exemple d'écran pour suivre les opportunités, les dates et les marges d'un marchand de biens.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#151311;--mute:#625d56;--bg:#f3f2ef;--card:#fff;--line:#dcd8d0;--gold:#a48a58;--goldt:#75592a;--late:#a3301b;--ok:#23623c;--soft:#ece6d9}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1320px;margin:0 auto;padding:0 max(18px,2.4vw)}
+.top{background:var(--ink);color:#fff}
+.top .w{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+h1{font:300 clamp(25px,3vw,36px)/1.15 Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
+.top p{font-size:15px;color:#d9cfbb}
+h2{font:600 21px/1.25 Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
+h3{font:600 17px/1.3 Montserrat,system-ui,sans-serif}
+.n{font-variant-numeric:tabular-nums}
+section{margin-top:30px}
+.jour{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.jour ul{list-style:none;padding:0;margin-top:12px}
+.jour li{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.jour li:first-child{border-top:0}
+.dans{font:600 15px Montserrat,system-ui,sans-serif}.dans.vite{color:var(--late)}
+.jour small{display:block;color:var(--mute);font-size:15px}
+button{font:600 15px/1.2 Montserrat,system-ui,sans-serif;cursor:pointer;color:inherit}
+.b{border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:11px 16px;min-height:44px}
+.b:hover{background:var(--ink);color:#fff}.b.x{background:var(--ink);color:#fff}.b.x:hover{background:#3a342b}
+.b[disabled]{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid #6f9bff;outline-offset:2px}
+.zone{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:26px;align-items:start;margin-top:30px}
+.zone section{margin:0}
+.tete{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.tete label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
+.tab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.col>header{border-top:3px solid var(--gold);padding:9px 0 10px}
+.col header span{display:block;color:var(--mute);font-size:14px}
+.op{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:13px 13px 12px;margin-bottom:10px;font:400 15px/1.4 "Open Sans",system-ui,sans-serif}
+.op:hover{border-color:var(--gold)}.op[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.op b{display:block;font:600 15px/1.3 Montserrat,system-ui,sans-serif;overflow-wrap:anywhere}
+.op i{font-style:normal;color:var(--mute);display:block}
+.op .mg{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-weight:700}
+.bas{color:var(--late)}.haut{color:var(--ok)}
+.fiche{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:16px}
+.fiche .lieu{color:var(--mute)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+.res div{background:var(--soft);border-radius:10px;padding:11px 13px;font-size:14px;color:#4b443a}
+.res b{display:block;font:600 21px/1.25 Montserrat,system-ui,sans-serif;color:var(--ink)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+input,textarea{font:600 16px "Open Sans",system-ui,sans-serif;width:100%;min-height:44px;padding:8px 11px;border:1.5px solid #bdb6a9;border-radius:8px;background:#fff;color:var(--ink)}
+.li input{text-align:right}
+.tete input{width:74px;text-align:right}
+.fiche h3{margin:20px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;font-size:15px}
+.dt small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.dt b{white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:34px}
+.mail p{color:var(--mute);margin:6px 0 14px;max-width:60ch}
+textarea{min-height:206px;resize:vertical;font-weight:400;line-height:1.5;padding:13px}
+.lu{border:1.5px dashed #bdb6a9;border-radius:11px;padding:16px;min-height:206px}
+.lu dl{display:grid;gap:7px;margin:10px 0 0}.lu dl div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px}.lu dt{color:var(--mute)}.lu dd{margin:0;font-weight:600;overflow-wrap:anywhere}.lu .q{color:var(--late)}
+.pied{border-top:1px solid var(--line);padding:24px 0 46px;color:var(--mute);display:grid;gap:8px}.pied p{max-width:74ch}.pied a{color:var(--goldt);font-weight:700}
+#dit{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:13px 18px;font-size:15px;max-width:calc(100vw - 32px);z-index:5}#dit:empty{display:none}
+@media(max-width:1120px){.zone{grid-template-columns:minmax(0,1fr)}.fiche{position:static}}
+@media(max-width:900px){.tab{grid-template-columns:minmax(0,1fr);gap:4px}.col.vide{display:none}.op{margin-bottom:8px}.mail{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:560px){.jour{padding:16px}.jour li{grid-template-columns:minmax(0,1fr) auto}.jour li .dans{grid-column:1/-1}.fiche,.mail{padding:18px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><h1>Suivi des opérations</h1><p>Exemple préparé pour Impulso. Adresses, noms et montants inventés.</p></div></div>
+<main class="w">
+<section class="jour"><h2 id="hj"></h2><ul id="jour"></ul></section>
+<div class="zone">
+<section><div class="tete"><h2 id="ht"></h2><label for="seuil">Alerte si la marge passe sous <input class="n" id="seuil" inputmode="numeric" maxlength="2" value="15"> %</label></div><div class="tab" id="tab"></div></section>
+<aside class="fiche" id="fiche" aria-live="polite"></aside>
+</div>
+<section class="mail"><div><h2>Un mail d'agence devient une fiche</h2><p>Changez le texte si vous voulez, puis créez la fiche. Elle se range dans « À étudier ».</p><label for="txt" style="position:absolute;left:-9999px">Texte du mail</label><textarea id="txt"></textarea><div class="act"><button class="b x" id="lire" type="button">Créer la fiche</button></div></div><div class="lu" id="lu"></div></section>
+<footer class="pied"><p>Dans une vraie application, le mail arrive de Gmail, la pièce jointe se range dans Google Drive et la fiche reste dans votre Airtable. Ici, tout reste dans cette page et rien n'est envoyé.</p><p>Les dates suivent la règle générale : recours des voisins pendant 2 mois à partir de l'affichage, retrait possible par la mairie pendant 3 mois après sa décision. À vérifier avec votre notaire pour chaque dossier.</p><p>Exemple fait par Idris TOUCHE, <a href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">NEXUS Vanguard</a>.</p></footer>
+</main>
+<div id="dit" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const J=864e5,auj=new Date();auj.setHours(0,0,0,0);
+const plus=(n,b=auj)=>{const d=new Date(b);d.setDate(d.getDate()+n);return d},mois=(d,n)=>{const r=new Date(d),k=r.getDate();r.setDate(1);r.setMonth(r.getMonth()+n);r.setDate(Math.min(k,new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r};
+const dl=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er '),reste=d=>Math.round((d-auj)/J);
+const eur=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\s/g,'\u00a0')+'\u00a0€',num=s=>{const n=parseFloat(String(s).replace(/[^\d,.-]/g,'').replace(',','.'));return isFinite(n)?Math.min(Math.max(n,0),1e9):0};
+const E=['À étudier','Offre faite','Sous compromis','Autorisation','En vente'],C=[['achat',"Prix d'achat"],['acte',"Frais d'acte"],['travaux','Travaux'],['geo','Géomètre et division'],['banque','Frais financiers'],['vente','Frais de vente']];
+let O=[
+{id:1,nom:'Villa Les Tamaris',ville:'Hyères',quoi:'Maison à diviser en 2 lots',e:2,achat:498000,acte:13400,travaux:92000,geo:7200,banque:16800,vente:9000,lots:[['Lot A, 94 m²',389000],['Lot B, 71 m²',352000]],d:[['Accord de prêt',plus(6),'Condition du compromis'],['Signature chez le notaire',plus(38),'']]},
+{id:2,nom:'Terrain du Vallon',ville:'La Londe-les-Maures',quoi:'Détachement de 2 terrains',e:3,achat:612000,acte:15900,travaux:21000,geo:11800,banque:19500,vente:12000,lots:[['Maison conservée',447000],['Terrain 1, 520 m²',198000],['Terrain 2, 465 m²',189000]],decision:plus(-79),affiche:plus(-52),d:[]},
+{id:3,nom:'Immeuble place du Puits',ville:'Cuers',quoi:'4 appartements à rénover',e:4,achat:356000,acte:9600,travaux:168000,geo:6400,banque:21300,vente:14000,lots:[['Studio, vendu',98000],['T2, sous offre',149000],['T2',152000],['T3 avec cour',221000]],d:[['Fin du mandat exclusif',plus(12),'À renouveler ou à ouvrir']]},
+{id:4,nom:'Bastide route de Nice',ville:'Le Cannet-des-Maures',quoi:'Maison sur 3 100 m²',e:1,achat:540000,acte:14300,travaux:64000,geo:9800,banque:17000,vente:11000,lots:[['Maison',418000],['Terrain, 900 m²',171000],['Terrain, 850 m²',164000]],d:[["Réponse à l'offre",plus(2),'Relancer le vendeur']]},
+{id:5,nom:'Maison rue des Aires',ville:'Le Pradet',quoi:'Rénovation et revente',e:0,achat:415000,acte:11200,travaux:78000,geo:0,banque:12500,vente:8000,lots:[['Maison rénovée',568000]],d:[['Visite',plus(3),"Avec l'artisan"]]}
+],sel=2,fait=new Set(),suite=6;
+const cout=o=>C.reduce((s,[k])=>s+(o[k]||0),0),ca=o=>o.lots.reduce((s,l)=>s+l[1],0),mg=o=>ca(o)-cout(o),pc=o=>ca(o)?mg(o)/ca(o)*100:0,seuil=()=>num($('#seuil').value);
+const purge=o=>{if(!o.decision)return[];const a=mois(o.affiche,2),b=mois(o.decision,3);return[['Fin du recours des voisins',a,'2 mois après l\'affichage du '+dl(o.affiche)],['Fin du retrait par la mairie',b,'3 mois après la décision du '+dl(o.decision)]]};
+const dates=o=>[...purge(o),...o.d].sort((a,b)=>a[1]-b[1]);
+function dit(t){$('#dit').textContent=t;clearTimeout(dit.t);dit.t=setTimeout(()=>$('#dit').textContent='',3600)}
+function jour(){const L=O.flatMap(o=>dates(o).map(([n,d,p])=>({o,n,d,p,k:o.id+n}))).filter(x=>!fait.has(x.k)&&reste(x.d)>=0&&reste(x.d)<=45).sort((a,b)=>a.d-b.d).slice(0,4);
+ $('#hj').textContent=L.length?'À ne pas laisser passer':'Rien à surveiller dans les 45 jours';
+ $('#jour').replaceChildren(...L.map(x=>{const li=el('li'),r=reste(x.d),t=el('div'),b=el('button','Fait','b');t.append(el('b',x.n),el('small',x.o.nom+', '+x.o.ville+(x.p?'. '+x.p+'.':'')));b.type='button';b.setAttribute('aria-label','Fait : '+x.n+', '+x.o.nom);b.onclick=()=>{fait.add(x.k);jour();dit('C\'est noté.')};
+ li.append(el('span',r===0?"Aujourd'hui":r===1?'Demain':'Dans '+r+' jours','dans'+(r<=7?' vite':'')),t,b);return li}))}
+function tab(){$('#ht').textContent=O.length+' opérations, '+eur(O.reduce((s,o)=>s+mg(o),0))+' de marge prévue';
+ $('#tab').replaceChildren(...E.map((n,i)=>{const L=O.filter(o=>o.e===i),c=el('div',null,'col'+(L.length?'':' vide')),h=el('header');h.append(el('h3',n),el('span',L.length?L.length+(L.length>1?' opérations':' opération'):'Aucune'));c.append(h);
+ for(const o of L){const b=el('button',null,'op');b.type='button';b.setAttribute('aria-pressed',o.id===sel);const m=el('span',null,'mg n');m.append(el('span',eur(mg(o))),el('span',pc(o).toFixed(0)+' %',pc(o)<seuil()?'bas':'haut'));b.append(el('b',o.nom),el('i',o.ville),m);b.onclick=()=>{sel=o.id;tab();fiche();if(innerWidth<1121)$('#fiche').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};c.append(b)}return c}))}
+function chiffres(o){const m=$('#r-m'),p=$('#r-p');m.textContent=eur(mg(o));p.textContent=pc(o).toFixed(1).replace('.',',')+' %';p.className='n '+(pc(o)<seuil()?'bas':'haut');$('#r-c').textContent=eur(cout(o));$('#r-v').textContent=eur(ca(o))}
+function fiche(){const o=O.find(x=>x.id===sel),f=$('#fiche');f.replaceChildren();if(!o)return;f.append(el('h2',o.nom),el('p',o.ville+'. '+o.quoi,'lieu'));
+ const r=el('div',null,'res');for(const[t,i]of[['Marge avant TVA et impôt','r-m'],['Marge sur les ventes','r-p'],['Coût total','r-c'],['Total des ventes','r-v']]){const d=el('div',t),b=el('b','','n');b.id=i;d.append(b);r.append(d)}f.append(r);
+ const ligne=(n,v,id,maj)=>{const l=el('label',null,'li'),i=el('input',null,'n');i.id=id;i.inputMode='numeric';i.maxLength=12;i.value=v?Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g,' '):'';i.placeholder='0';l.htmlFor=id;l.append(el('span',n),i);i.oninput=()=>{maj(num(i.value.replace(/\s/g,'')));chiffres(o);tab()};return l};
+ f.append(el('h3','Ce que ça coûte'));C.forEach(([k,n])=>f.append(ligne(n,o[k],'c-'+k,v=>o[k]=v)));
+ f.append(el('h3','Ce que ça se vend'));o.lots.forEach((l,i)=>f.append(ligne(l[0],l[1],'l-'+i,v=>l[1]=v)));
+ const D=dates(o);if(D.length){f.append(el('h3','Les dates'));D.forEach(([n,d,p])=>{const x=el('div',null,'dt'),q=reste(d);x.append(el('span',n),el('b',dl(d)),el('small',(q<0?'Passé depuis '+-q+' jours':q===0?"Aujourd'hui":'Dans '+q+(q>1?' jours':' jour'))+(p?'. '+p:'')));f.append(x)})}
+ if(o.mail)f.append(el('h3','Le contact'),el('p',o.mail));
+ const a=el('div',null,'act');if(o.e<E.length-1){const b=el('button','Passer à « '+E[o.e+1]+' »','b x');b.type='button';b.onclick=()=>{o.e++;tab();fiche();jour();dit(o.nom+' : '+E[o.e]+'.')};a.append(b)}if(o.e>0){const b=el('button','Revenir en arrière','b');b.type='button';b.onclick=()=>{o.e--;tab();fiche();jour()};a.append(b)}f.append(a);chiffres(o)}
+const V=['Bormes-les-Mimosas','La Londe-les-Maures','Pierrefeu-du-Var','Cavalaire-sur-Mer','Le Lavandou','Carqueiranne','Solliès-Pont','Solliès-Ville','La Farlède','La Garde','La Valette-du-Var','La Seyne-sur-Mer','Six-Fours-les-Plages','Sanary-sur-Mer','Le Pradet','La Crau','Hyères','Toulon','Cuers','Bandol','Ollioules','Brignoles','Draguignan','Sainte-Maxime','Saint-Tropez','Fréjus','Saint-Raphaël'];
+const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function lire(t){const g=net(t),r={};r.ville=V.find(v=>g.includes(net(v)))||'';r.type=(['immeuble','maison','villa','bastide','appartement','terrain'].find(x=>g.includes(x))||'');
+ const p=t.match(/(\d[\d\s.\u00a0\u202f]*)(?:,\d+)?\s*(k€|K€|€|euros)/);r.prix=p?num(p[1].replace(/[\s.\u00a0\u202f]/g,''))*(/k/i.test(p[2])?1000:1):0;
+ const tr=t.match(/terrain[^\d]{0,24}(\d[\d\s\u00a0\u202f]*)\s*m[²2]/i),b=[...t.matchAll(/(\d[\d\s\u00a0\u202f]*)\s*m[²2]/g)].map(x=>num(x[1].replace(/\s/g,'')));r.terrain=tr?num(tr[1].replace(/\s/g,'')):0;r.bati=b.find(x=>x!==r.terrain)||0;
+ const tel=t.match(/0\d(?:[\s.]?\d{2}){4}/),ml=t.match(/[\w.+-]+@[\w-]+\.[\w.]+/);r.contact=[tel&&tel[0],ml&&ml[0]].filter(Boolean).join(', ');r.off=/off[\s-]?market|hors march/i.test(t);return r}
+function montre(){const r=lire($('#txt').value),b=$('#lu');b.replaceChildren(el('h3','Ce que la page a lu'));const d=el('dl');for(const[n,v]of[['Bien',r.type&&r.type[0].toUpperCase()+r.type.slice(1)],['Ville',r.ville],['Prix demandé',r.prix?eur(r.prix):''],['Surface bâtie',r.bati?r.bati.toLocaleString('fr-FR')+' m²':''],['Terrain',r.terrain?r.terrain.toLocaleString('fr-FR')+' m²':''],['Contact',r.contact],['Hors marché',r.off?'Oui':'Non précisé']]){const x=el('div');x.append(el('dt',n),el('dd',v||'À compléter',v?'':'q'));d.append(x)}b.append(d);$('#lire').disabled=!r.prix;return r}
+$('#txt').value="Bonjour,\n\nJe vous propose en off market une maison de 165 m² sur un terrain de 1 240 m² à La Crau, divisible selon moi. Le vendeur en attend 465 000 €. Visite possible jeudi.\n\nJulie Martin, agence immobilière\n06 00 00 00 00";
+$('#txt').oninput=montre;$('#seuil').oninput=()=>{tab();const o=O.find(x=>x.id===sel);if(o)chiffres(o)};
+$('#lire').onclick=()=>{const r=montre();if(!r.prix)return;const n=(r.type?r.type[0].toUpperCase()+r.type.slice(1):'Bien')+(r.terrain?' sur '+r.terrain.toLocaleString('fr-FR')+' m²':r.bati?' de '+r.bati+' m²':'');O.push({id:suite,nom:n,ville:r.ville||'Ville à compléter',quoi:'Reçu par mail aujourd\'hui',e:0,achat:r.prix,acte:Math.round(r.prix*.027/100)*100,travaux:0,geo:0,banque:0,vente:0,lots:[['Prix de revente à estimer',0]],d:[['Répondre à l\'agence',plus(1),r.contact||'']],mail:r.contact});sel=suite++;tab();fiche();jour();dit('Fiche créée dans « À étudier ».');$('#fiche').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+jour();tab();fiche();montre();
+</script>
+</body>
+</html>

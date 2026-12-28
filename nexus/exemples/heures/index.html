@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet d'heures, exemple | NEXUS Vanguard</title>
+<meta name="description" content="Les salariés notent leurs heures sur leur téléphone, le patron voit le mois, semaine par semaine.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d232b;--mute:#5a626d;--bg:#f5f4f1;--card:#fff;--line:#dedad2;--acc:#c2410c;--soft:#fdeee3;--plus:#b45309;--moins:#1d4ed8}
+body.camping{--acc:#0b7a5c;--soft:#e2f3ec}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 max(18px,2.6vw)}
+.ban{background:var(--ink);color:#e9e6df;font-size:15px}.ban .w{padding-top:10px;padding-bottom:10px}
+h1{font:800 clamp(30px,4.2vw,46px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin-top:26px}
+.intro{color:var(--mute);max-width:62ch;margin-top:10px}
+h2{font:800 22px/1.2 Archivo,system-ui,sans-serif;letter-spacing:-.01em}
+h3{font:600 18px/1.3 Archivo,system-ui,sans-serif}
+.n{font-variant-numeric:tabular-nums}
+.zone{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start;margin:28px 0 40px}
+.tel{background:var(--ink);border-radius:30px;padding:14px}
+.tel>h2{color:#fff;font-size:17px;padding:6px 10px 12px}
+.ecran{background:var(--card);border-radius:20px;padding:18px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select{font:600 17px "Source Sans 3",system-ui,sans-serif;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid #c4beb2;border-radius:10px;background:#fff;color:var(--ink)}
+.f{display:grid;gap:14px;margin-top:14px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{display:flex;align-items:center;gap:10px;min-height:48px;font-size:17px}.case input{width:24px;min-height:24px;height:24px;accent-color:var(--acc)}
+.tot{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;font-weight:700}
+.err{color:#b91c1c;font-weight:700;font-size:15px}.err:empty{display:none}
+button{font:700 16px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer;color:inherit}
+.b{border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:12px 16px;min-height:48px}
+.b:hover{background:var(--ink);color:#fff}.b.x{background:var(--acc);border-color:var(--acc);color:#fff}.b.x:hover{filter:brightness(.92)}
+.b.p{width:100%}
+:focus-visible{outline:3px solid #6f9bff;outline-offset:2px}
+.patron{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tete{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.mois{display:flex;gap:8px}.mois button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px}.mois button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.chif div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--mute)}.chif b{display:block;font:800 24px/1.2 Archivo,system-ui,sans-serif;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-weight:600;color:var(--mute);font-size:14px;text-align:right;padding:8px 10px;border-bottom:1.5px solid var(--line)}th:first-child{text-align:left}
+td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child{text-align:left}
+td button{border:0;background:none;font-weight:700;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+tr[aria-current=true] td{background:var(--soft)}
+.plus{color:var(--plus);font-weight:700}.moins{color:var(--moins);font-weight:700}
+.det{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.sem{margin-top:16px}.sem h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:16px;background:#f1efe9;border-radius:8px;padding:9px 12px}
+.jr{display:grid;grid-template-columns:118px 118px minmax(0,1fr) 72px;gap:4px 12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.jr b{text-align:right;order:4}.jr i{font-style:normal;color:var(--mute);overflow-wrap:anywhere;order:3}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pied{border-top:1px solid var(--line);padding:24px 0 46px;color:var(--mute);display:grid;gap:8px}.pied p{max-width:76ch}.pied a{color:var(--acc);font-weight:700}
+#dit{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:13px 18px;font-size:16px;max-width:calc(100vw - 32px);z-index:5}#dit:empty{display:none}
+@media(max-width:1000px){.zone{grid-template-columns:minmax(0,1fr)}.tel{max-width:440px;width:100%;margin:0 auto}}
+@media(max-width:640px){.patron{padding:16px}.chif{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chif div:last-child{grid-column:1/-1}
+ thead{display:none}table,tbody,tr,td{display:block}tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:6px 0}td{border:0;text-align:left;padding:3px 4px;white-space:normal}td:first-child{grid-column:1/-1}td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+ .jr{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 4px}.jr b{order:2}.jr i{grid-column:1/-1;order:5}.sem h3{font-size:15px}}
+@media(max-width:380px){.ecran{padding:14px}.tel{padding:10px;border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="ban"><div class="w" id="ban"></div></div>
+<main class="w">
+<h1>Carnet d'heures</h1>
+<p class="intro" id="intro"></p>
+<div class="zone">
+<section class="tel" aria-labelledby="h-tel"><h2 id="h-tel">Sur le téléphone du salarié</h2><div class="ecran">
+<label for="qui">Qui êtes-vous ?<select id="qui"></select></label>
+<form class="f" id="fo" novalidate>
+<button class="b p" id="hier" type="button">Comme ma dernière journée</button>
+<label for="d">Date<input type="date" id="d" required></label>
+<div class="deux"><label for="deb">Début<input type="time" id="deb" value="07:30" required></label><label for="fin">Fin<input type="time" id="fin" value="16:30" required></label></div>
+<label for="pause">Pause, en minutes<input id="pause" inputmode="numeric" maxlength="3" value="60"></label>
+<label for="lieu" id="l-lieu">Chantier<select id="lieu"></select></label>
+<label for="zn" class="bt">Zone de trajet<select id="zn"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="case bt" for="pan"><input type="checkbox" id="pan" checked>Panier repas</label>
+<label for="rem">Remarque<input id="rem" maxlength="80" placeholder="Facultatif" autocomplete="off"></label>
+<div class="tot"><span>Total de la journée</span><span class="n" id="tj"></span></div>
+<p class="err" id="err" role="alert"></p>
+<button class="b x p" type="submit">Envoyer mes heures</button>
+</form></div></section>
+<section class="patron" aria-labelledby="h-pat">
+<div class="tete"><h2 id="h-pat">Sur l'ordinateur du patron</h2><div class="mois" id="mois"></div></div>
+<div class="chif" id="chif"></div>
+<table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<div class="det" id="det" aria-live="polite"></div>
+<div class="act"><button class="b" id="csv" type="button">Télécharger le mois pour le comptable</button></div>
+</section>
+</div>
+<footer class="pied"><p>Ce carnet ne fait pas la paie. Il note les heures, et vous ou votre comptable gardez la main sur les heures supplémentaires et la paie.</p><p>Dans une vraie version, chaque salarié a son lien sur son téléphone et les heures arrivent dans un tableau à votre nom. Les heures sont des données personnelles de vos salariés, elles restent chez vous. Ici, tout reste dans cette page et rien n'est envoyé.</p><p>Exemple fait par Idris TOUCHE, <a href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">NEXUS Vanguard</a>.</p></footer>
+</main>
+<div id="dit" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const CAMP=location.hash==='#camping';if(CAMP)document.body.classList.add('camping');
+const G=CAMP?{ban:"Exemple préparé pour un camping. Prénoms et heures inventés, rien n'est envoyé.",intro:"Chacun note sa journée sur son téléphone. Vous voyez le mois, semaine par semaine, et l'écart avec le contrat de chacun est déjà calculé.",lieu:'Poste',gens:[['Léa',35],['Inès',24],['Hugo',35],['Manon',28],['Yanis',35]],lieux:['Accueil','Ménage des locations','Entretien des espaces verts','Snack','Piscine'],bt:false}
+:{ban:"Exemple préparé pour une entreprise du bâtiment. Prénoms, chantiers et heures inventés, rien n'est envoyé.",intro:"Chaque compagnon note sa journée sur son téléphone, avec le chantier, la zone et le panier. Vous voyez le mois, semaine par semaine, sans recopier de feuilles.",lieu:'Chantier',gens:[['Julien',35],['Mehdi',35],['Paulo',39],['Kévin',35],['Thomas',35],['Sébastien',39]],lieux:['Extension Martin','Mur de clôture Laborde','Grange Darrigade','Rénovation école','Atelier, dépôt'],bt:true};
+const ZL=[2,1,3,2,1];
+$('#ban').textContent=G.ban;$('#intro').textContent=G.intro;$('#l-lieu').firstChild.textContent=G.lieu;
+if(!G.bt)document.querySelectorAll('.bt').forEach(x=>x.remove());
+const auj=new Date();auj.setHours(12,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dIso=s=>{const[a,m,j]=s.split('-').map(Number);return new Date(a,m-1,j,12)};
+const FER=['01-01','05-01','05-08','07-14','08-15','11-01','11-11','12-25'],ouvre=d=>d.getDay()>0&&d.getDay()<6&&!FER.includes(iso(d).slice(5));
+const mn=s=>{const[h,m]=s.split(':').map(Number);return h*60+m},hm=m=>{const s=m<0?'-':'';m=Math.abs(Math.round(m));return s+Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')},sg=m=>(m>0?'+':'')+hm(m);
+const jour=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rnd(2026),E=[];
+const debM=new Date(auj.getFullYear(),auj.getMonth()-1,1,12);
+for(let d=new Date(debM);iso(d)<iso(auj);d.setDate(d.getDate()+1)){if(!ouvre(d))continue;const sem=Math.floor((d-debM)/6048e5);
+ G.gens.forEach(([q,c],i)=>{if(R()<.04)return;if(CAMP&&c<35&&d.getDay()===(i%2?3:5))return;
+ const l=CAMP?(i+(R()<.15?1:0))%G.lieux.length:(i+sem)%G.lieux.length;
+ const deb=CAMP?(R()<.6?'08:00':'09:00'):(R()<.6?'07:30':'08:00'),pa=CAMP?(c<35?30:60):60;
+ let dur=CAMP?(c<35?c/4*60:7*60)+[0,0,30,-30,60][Math.floor(R()*5)]:[480,480,510,540,450][Math.floor(R()*5)]+(c>35?30:0);if(d.getDay()===5&&!CAMP)dur-=60;
+ const f=mn(deb)+dur+pa;E.push({q,date:iso(d),deb,fin:String(Math.floor(f/60)).padStart(2,'0')+':'+String(f%60).padStart(2,'0'),pause:pa,lieu:G.lieux[l],zone:ZL[l],pan:!CAMP&&l!==4,rem:R()<.05?'Livraison du béton en retard':''})})}
+const duree=e=>mn(e.fin)-mn(e.deb)-e.pause;
+const M=[0,1].map(k=>new Date(auj.getFullYear(),auj.getMonth()-k,1,12)).reverse();let mois=M[1],qui=null;
+{let n=0;for(let d=new Date(M[1]);iso(d)<iso(auj);d.setDate(d.getDate()+1))if(ouvre(d))n++;if(n<6)mois=M[0]}
+const nomM=d=>d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+const dansM=e=>e.date.slice(0,7)===iso(mois).slice(0,7);
+const lundi=s=>{const d=dIso(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+function prevu(c,jours){return c*60/5*jours}
+function ouvM(){let n=0;const f=new Date(mois.getFullYear(),mois.getMonth()+1,1,12);for(let d=new Date(mois);d<f&&iso(d)<iso(auj);d.setDate(d.getDate()+1))if(ouvre(d))n++;return n}
+function semaines(q){const S=new Map();for(const e of E.filter(e=>e.q===q&&dansM(e)).sort((a,b)=>a.date<b.date?-1:1)){const k=lundi(e.date);if(!S.has(k))S.set(k,[]);S.get(k).push(e)}return S}
+function ouvSem(k,q){let n=0;const d=dIso(k);for(let i=0;i<5;i++){const x=new Date(d);x.setDate(d.getDate()+i);const j=iso(x);if(ouvre(x)&&x.getMonth()===mois.getMonth()&&(j<iso(auj)||(j===iso(auj)&&E.some(e=>e.q===q&&e.date===j))))n++}return n}
+function stat(q,c){let fait=0,pr=0,jours=0,pan=0;for(const[k,L]of semaines(q)){fait+=L.reduce((s,e)=>s+duree(e),0);pr+=prevu(c,ouvSem(k,q));jours+=L.length;pan+=L.filter(e=>e.pan).length}return{fait,pr,jours,pan,ec:fait-pr}}
+function dit(t){$('#dit').textContent=t;clearTimeout(dit.t);dit.t=setTimeout(()=>$('#dit').textContent='',3800)}
+function patron(){
+ $('#mois').replaceChildren(...M.map(m=>{const b=el('button',nomM(m));b.type='button';b.setAttribute('aria-pressed',m===mois);b.onclick=()=>{mois=m;patron()};return b}));
+ const S=G.gens.map(([q,c])=>({q,c,...stat(q,c)})),tf=S.reduce((s,x)=>s+x.fait,0),te=S.reduce((s,x)=>s+Math.max(0,x.ec),0);
+ const ch=[['Heures notées',hm(tf)],['Heures au-delà des contrats',hm(te)],['Jours ouvrés passés',String(ouvM())]];
+ $('#chif').replaceChildren(...ch.map(([a,b])=>{const d=el('div',a),x=el('b',b,'n');d.append(x);return d}));
+ const H=['Salarié','Jours','Heures','Contrat','Écart'].concat(G.bt?['Paniers']:[]);$('#th').replaceChildren(...H.map(h=>el('th',h)));
+ $('#tb').replaceChildren(...S.map(x=>{const tr=el('tr');tr.setAttribute('aria-current',x.q===qui);const td=el('td'),b=el('button',x.q);b.type='button';b.setAttribute('aria-label','Voir le détail de '+x.q);b.onclick=()=>{qui=x.q;patron();$('#det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};td.append(b);tr.append(td);
+ const v=[[String(x.jours)],[hm(x.fait)],[x.c+' h par semaine'],[sg(x.ec),x.ec>59?'plus':x.ec<-59?'moins':'']].concat(G.bt?[[String(x.pan)]]:[]);v.forEach(([t,c],i)=>{const d=el('td',t,'n '+(c||''));d.dataset.l=H[i+1];tr.append(d)});return tr}));
+ detail()}
+function detail(){const D=$('#det');D.replaceChildren();if(!qui){D.append(el('p','Cliquez sur un prénom pour voir ses semaines et ses journées.','intro'));return}
+ const c=G.gens.find(g=>g[0]===qui)[1];D.append(el('h2',qui+', '+nomM(mois)));
+ for(const[k,L]of semaines(qui)){const f=L.reduce((s,e)=>s+duree(e),0),p=prevu(c,ouvSem(k,qui)),s=el('div',null,'sem'),h=el('h3');h.append(el('span','Semaine du '+jour(dIso(k))),el('span',hm(f)+' pour '+hm(p)+' prévues, '+sg(f-p),'n '+(f-p>59?'plus':f-p<-59?'moins':'')));s.append(h);
+ for(const e of L){const r=el('div',null,'jr n');r.append(el('span',jour(dIso(e.date))),el('span',e.deb.replace(':','h')+' à '+e.fin.replace(':','h')),el('b',hm(duree(e))),el('i',e.lieu+(G.bt?', zone '+e.zone+(e.pan?', panier':''):'')+', pause '+e.pause+' min'+(e.rem?'. '+e.rem:'')));s.append(r)}D.append(s)}}
+$('#qui').replaceChildren(...G.gens.map(([q])=>el('option',q)));$('#lieu').replaceChildren(...G.lieux.map(l=>el('option',l)));
+$('#d').value=iso(auj);$('#d').max=iso(auj);
+function tj(){const v=mn($('#fin').value||'0:0')-mn($('#deb').value||'0:0')-(parseInt($('#pause').value,10)||0);$('#tj').textContent=v>0?hm(v):'à vérifier';return v}
+['#deb','#fin','#pause'].forEach(s=>$(s).addEventListener('input',tj));
+$('#hier').onclick=()=>{const L=E.filter(e=>e.q===$('#qui').value).sort((a,b)=>a.date<b.date?1:-1)[0];if(!L)return;$('#deb').value=L.deb;$('#fin').value=L.fin;$('#pause').value=L.pause;$('#lieu').value=L.lieu;if(G.bt){$('#zn').value=L.zone;$('#pan').checked=L.pan}tj();dit('Journée reprise, vérifiez puis envoyez.')};
+$('#fo').onsubmit=ev=>{ev.preventDefault();const v=tj(),d=$('#d').value,q=$('#qui').value;let m='';
+ if(!d)m='Choisissez la date.';else if(d>iso(auj))m='La date est dans le futur.';else if(!(v>0))m="L'heure de fin doit venir après le début et la pause.";else if(v>13*60)m='Plus de 13 heures dans la journée, vérifiez les heures.';else if(E.some(e=>e.q===q&&e.date===d))m='Cette journée est déjà notée pour '+q+'.';
+ $('#err').textContent=m;if(m)return;
+ E.push({q,date:d,deb:$('#deb').value,fin:$('#fin').value,pause:parseInt($('#pause').value,10)||0,lieu:$('#lieu').value,zone:G.bt?+$('#zn').value:0,pan:G.bt&&$('#pan').checked,rem:$('#rem').value.trim()});
+ $('#rem').value='';qui=q;const m2=M.find(x=>d.slice(0,7)===iso(x).slice(0,7));if(m2)mois=m2;patron();dit("C'est noté. Dans la vraie version, le patron le voit tout de suite.")};
+$('#csv').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"',L=[['Salarié','Date','Début','Fin','Pause (min)','Heures',G.lieu].concat(G.bt?['Zone','Panier']:[],['Remarque'])];
+ for(const e of E.filter(dansM).sort((a,b)=>a.q===b.q?(a.date<b.date?-1:1):a.q<b.q?-1:1))L.push([e.q,e.date.split('-').reverse().join('/'),e.deb,e.fin,e.pause,(duree(e)/60).toFixed(2).replace('.',','),e.lieu].concat(G.bt?[e.zone,e.pan?'oui':'non']:[],[e.rem]));
+ const b=new Blob(['\ufeff'+L.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=el('a');a.href=URL.createObjectURL(b);a.download='heures-'+iso(mois).slice(0,7)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);dit('Fichier prêt, il s\'ouvre avec Excel.')};
+tj();patron();
+</script>
+</body>
+</html>
