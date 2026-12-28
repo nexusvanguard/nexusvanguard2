@@ -72,11 +72,16 @@ address{font-style:normal;line-height:1.75}address a{overflow-wrap:anywhere;text
 .ct :focus-visible{outline-color:#fff}
 footer{background:var(--vertf);color:#e4efe5;font-size:.9375rem;padding:20px 0 16px}
 .fix{display:none}
+.dv{background:#fff}.dv .w{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}.dv p{color:var(--gris);margin-top:18px;max-width:24em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}form>*{min-width:0}
+label{display:grid;gap:7px;font-weight:700}label.l,.dv .bs{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;font-weight:400;color:var(--encre);background:var(--sol);border:1px solid #8b938f;border-radius:6px;padding:12px 14px 9px;min-height:52px}
+textarea{min-height:120px;resize:vertical}
 @media(max-width:900px){
  nav a:not(.b){display:none}
  .hero{grid-template-columns:1fr}.hero .t{padding:28px 24px 40px}.hero picture img{min-height:0;height:auto;aspect-ratio:5/4;clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
  section{padding:64px 0}
- .pr .w,.av .g,.mo .w,.ct .w{grid-template-columns:1fr;gap:34px}
+ .pr .w,.av .g,.mo .w,.dv .w,.ct .w{grid-template-columns:1fr;gap:34px}
  .gr{grid-template-columns:1fr 1fr;gap:22px 10px}.gr figure{grid-column:span 1}.gr figure.l,.gr figure:last-child{grid-column:span 2}.gr img{height:210px}.gr .l img{height:250px}
  .ct{padding:104px 0 64px}
 }
@@ -84,7 +89,7 @@ footer{background:var(--vertf);color:#e4efe5;font-size:.9375rem;padding:20px 0 1
  body{padding-bottom:76px}
  header img{width:88px}header .b{min-height:46px;padding:4px 16px 0}
  dl>div{grid-template-columns:1fr;gap:3px}
- .hero .b{width:100%}
+ .hero .b,.dv .b{width:100%}form{grid-template-columns:1fr}
  .fix{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0 0;background:var(--sol);padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--trait);z-index:5}
  .fix .b{min-height:52px;padding:4px 8px 0}
 }
@@ -102,7 +107,7 @@ footer{background:var(--vertf);color:#e4efe5;font-size:.9375rem;padding:20px 0 1
 <div class="t">
 <h1>Terrassement et travaux publics en Dordogne</h1>
 <p>Guillaume Pascal prépare les terrains, refait les chemins et remet les extérieurs en état, autour d'Eygurande-et-Gardedeuil.</p>
-<div class="bs"><a class="b" href="tel:+33632014912">Appeler</a><a class="b o" href="mailto:guillaumepascal.travauxpublics@gmail.com?subject=Demande%20de%20devis">Demander un devis</a></div>
+<div class="bs"><a class="b" href="tel:+33632014912">Appeler</a><a class="b o" href="#devis">Demander un devis</a></div>
 </div>
 <picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" width="756" height="635" alt="Mini-pelle et rouleau compacteur sur une entrée de terrain empierrée" fetchpriority="high"></picture>
 </div>
@@ -150,14 +155,31 @@ footer{background:var(--vertf);color:#e4efe5;font-size:.9375rem;padding:20px 0 1
 <p>J'ai déjà travaillé à Porchères et à Mussidan. Vous êtes à côté ? Appelez, je vous dis si je peux venir.</p></div>
 </div></section>
 
+<section class="dv" id="devis"><div class="w">
+<div><h2>Demander un devis</h2><p>Remplissez ces quelques lignes, votre message s'écrit tout seul. Il ne reste qu'à l'envoyer.</p></div>
+<form id="f">
+<label>Votre nom<input name="nom" autocomplete="name"></label>
+<label>Commune du chantier<input name="com" autocomplete="address-level2"></label>
+<label class="l">Type de travaux<select name="tr"><option>Terrassement</option><option>Assainissement</option><option>Adduction d'eau potable</option><option>Voiries et réseaux divers</option><option>Chemin d'accès</option><option>Pavage et dallage</option><option>Clôture</option><option>Aménagement extérieur</option><option>Autre</option></select></label>
+<label class="l">Votre projet en quelques mots<textarea name="txt"></textarea></label>
+<div class="bs"><a class="b" id="sms" href="sms:+33632014912">Envoyer par SMS</a><a class="b o" id="mel" href="mailto:guillaumepascal.travauxpublics@gmail.com?subject=Demande%20de%20devis">Envoyer par e-mail</a></div>
+</form></div></section>
+
 <section class="ct" id="contact">
-<svg viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V72C1080 12 520 2 0 58Z" fill="#f3f3f1"/></svg>
+<svg viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V72C1080 12 520 2 0 58Z" fill="#fff"/></svg>
 <div class="w">
-<div><h2>Un projet, un devis</h2><a class="tel" href="tel:+33632014912">06 32 01 49 12</a></div>
+<div><h2>Ou appelez-moi</h2><a class="tel" href="tel:+33632014912">06 32 01 49 12</a></div>
 <address><a href="mailto:guillaumepascal.travauxpublics@gmail.com">guillaumepascal.travauxpublics@gmail.com</a><br>490 route de l'Écuyer<br>24700 Eygurande-et-Gardedeuil<br><a href="https://www.instagram.com/gptravaux_publics/" rel="noopener" target="_blank">Instagram</a></address>
 </div></section>
 </main>
 <footer><div class="w">Guillaume Pascal Travaux Publics, Eygurande-et-Gardedeuil (24)</div></footer>
-<div class="fix"><a class="b" href="tel:+33632014912">Appeler</a><a class="b o" href="mailto:guillaumepascal.travauxpublics@gmail.com?subject=Demande%20de%20devis">Devis</a></div>
+<div class="fix"><a class="b" href="tel:+33632014912">Appeler</a><a class="b o" href="#devis">Devis</a></div>
+<script>
+(function(){var f=document.getElementById('f');function m(){var n=f.nom.value.trim(),c=f.com.value.trim(),x=f.txt.value.trim();
+var s='Bonjour, je voudrais un devis.\nTravaux : '+f.tr.value+(c?'\nCommune : '+c:'')+(x?'\nProjet : '+x:'')+(n?'\n'+n:'');
+document.getElementById('sms').href='sms:+33632014912?&body='+encodeURIComponent(s);
+document.getElementById('mel').href='mailto:guillaumepascal.travauxpublics@gmail.com?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(s)}
+f.addEventListener('input',m);f.addEventListener('submit',function(e){e.preventDefault()});m()})();
+</script>
 </body>
 </html>
