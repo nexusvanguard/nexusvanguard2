@@ -53,6 +53,7 @@ blockquote{margin:26px 0 0;border-radius:18px;background:#fdeef1;padding:24px}bl
 .k p a{font-weight:700}.k .b:hover{background:#fdeef1}
 footer{padding:26px 0 34px;font-size:14.5px}footer p+p{margin-top:6px}
 .bar{display:none}
+.go .b{padding-inline:10px;white-space:nowrap}.cp{margin-top:14px!important;font-size:14.5px!important;line-height:1.45}.cp button{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--bleu);font:600 16px/1.3 Figtree,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:860px){.hero .w,.o,.s{grid-template-columns:minmax(0,1fr)}.t li{grid-template-columns:1fr auto}.t li span{grid-column:1/-1}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1.5px solid var(--trait);z-index:5}body{padding-bottom:74px}header .b{display:none}header .w{justify-content:center}}
 @media(max-width:400px){.go{grid-template-columns:1fr}}
@@ -63,14 +64,15 @@ footer{padding:26px 0 34px;font-size:14.5px}footer p+p{margin-top:6px}
 <div class="hero"><div class="w"><div>
 <h1>Ménage, enfants, compagnie. Aurore vient chez vous.</h1>
 <p>Je suis Aurore Cook. J'interviens moi-même à domicile, à Grenoble, Voiron, La Motte-d'Aveillans et Lyon.</p>
-<ul><li>Devis gratuit</li><li>Déplacement inclus à Grenoble, Voiron et Lyon</li><li>Services à la personne, n° SAP 453709065</li></ul>
+<ul><li><a href="#devis">Demander un devis gratuit</a></li><li>Déplacement inclus à Grenoble, Voiron et Lyon</li><li>Services à la personne, n° SAP 453709065</li></ul>
 </div>
-<form id="devis"><h2>Votre prix en trois choix</h2>
+<form id="devis"><h2>Votre devis gratuit en trois choix</h2>
 <fieldset><legend>De quoi avez-vous besoin ?</legend><div class="c" id="besoins"></div></fieldset>
 <fieldset><legend>Où habitez-vous ?</legend><div class="c" id="villes"></div></fieldset>
 <fieldset><legend>Combien d'heures ?</legend><div class="h"><button type="button" id="moins" aria-label="Une demi-heure de moins">−</button><output id="heures" aria-live="polite"></output><button type="button" id="plus" aria-label="Une demi-heure de plus">+</button></div></fieldset>
 <div class="prix" aria-live="polite"><b id="net"></b><span id="detail"></span><small id="note"></small></div>
-<div class="go"><a class="b" id="sms" href="sms:+33628794360">Demander par SMS</a><a class="b v" id="mail" href="mailto:ckaurore38@gmail.com">Demander par e-mail</a></div>
+<div class="go"><a class="b" id="sms" href="sms:+33628794360">Devis par SMS</a><a class="b v" id="mail" href="mailto:ckaurore38@gmail.com">Devis par e-mail</a></div>
+<p class="cp"><button type="button" id="copie">Copier ma demande de devis</button><span id="ok" role="status">Le bouton SMS ne s'ouvre pas ? Copiez votre demande et envoyez-la au 06 28 79 43 60.</span></p>
 </form></div></div>
 <section><div class="w"><h2>Ce que je fais chez vous</h2><div class="s">
 <div><h3>La maison</h3><ul><li><i>M</i>Ménage</li><li><i>R</i>Repassage</li><li><i>P</i>Préparation des repas</li><li><i>C</i>Courses</li></ul></div>
@@ -84,7 +86,7 @@ footer{padding:26px 0 34px;font-size:14.5px}footer p+p{margin-top:6px}
 <section class="k"><div class="w"><div><h2>On en parle ?</h2><p style="margin-top:12px">06 28 79 43 60 ou <a href="mailto:ckaurore38@gmail.com">ckaurore38@gmail.com</a></p></div><a class="b" href="tel:+33628794360">Appeler</a></div></section>
 </main>
 <footer><div class="w"><p>Aurore Cook, entrepreneur individuel. SIRET 453 709 065 00032. N° SAP 453709065.</p><p>Logo : Studio L&TI. Page réalisée par <a href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">NEXUS</a>. Cette page n'enregistre rien de ce que vous choisissez.</p></div></footer>
-<div class="bar"><a class="b" href="tel:+33628794360">Appeler</a><a class="b v" href="#devis">Voir mon prix</a></div>
+<div class="bar"><a class="b" href="tel:+33628794360">Appeler</a><a class="b v" href="#devis">Devis gratuit</a></div>
 <script>{
 const B=[['M','Ménage'],['R','Repassage'],['P','Repas'],['C','Courses'],['G',"Garde d'enfants"],['D','Aide aux devoirs'],['V','Compagnie']];
 const promo=new Date()<new Date(2027,1,1);
@@ -93,7 +95,7 @@ const $=i=>document.getElementById(i),eu=x=>x.toLocaleString('fr-FR',{minimumFra
 $('besoins').innerHTML=B.map(([a,b],k)=>`<label><input type="checkbox" id="b${k}" value="${b}"${k?'':' checked'}><span><i aria-hidden="true">${a}</i>${b}</span></label>`).join('');
 $('villes').innerHTML=V.map((v,k)=>`<label><input type="radio" name="v" id="v${k}" value="${k}"${k?'':' checked'}><span class="n">${v.n}</span></label>`).join('');
 $('tarifs').innerHTML=V.map(v=>`<li><strong>${v.l}</strong><b>${eu(v.t)} l'heure</b><span>Soit ${eu(v.t/2)} après crédit d'impôt. ${v.e}</span></li>`).join('');
-let h=2;
+let h=2,txt='';
 const hh=x=>x===.5?'30 minutes':Math.floor(x)+' h'+(x%1?' 30':'');
 function maj(){
  const v=V[document.querySelector('[name=v]:checked').value],b=[...document.querySelectorAll('#besoins :checked')].map(e=>e.value);
@@ -103,9 +105,11 @@ function maj(){
  $('detail').innerHTML=`après crédit d'impôt<br>Vous réglez ${eu(tot)}, dont ${eu(cr)} de crédit d'impôt possible`;
  $('note').textContent=`${eu(v.t)} l'heure à ${v.n}. ${v.e} Estimation, le devis d'Aurore fait foi.`;
  const m=`Bonjour Aurore, je voudrais un devis gratuit. Besoin : ${b.length?b.join(', ').toLowerCase():'à préciser'}. Ville : ${v.n}. Durée : ${hh(h)}. Mon nom et mes disponibilités : `;
- $('sms').href='sms:+33628794360?&body='+encodeURIComponent(m);
+ txt=m;$('sms').href='sms:+33628794360?&body='+encodeURIComponent(m);
  $('mail').href='mailto:ckaurore38@gmail.com?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(m);
 }
 $('moins').onclick=()=>{h=Math.max(1,h-.5);maj()};$('plus').onclick=()=>{h=Math.min(8,h+.5);maj()};
+$('copie').onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(txt);ok=1}catch(e){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+ $('ok').textContent=ok?'Demande copiée. Collez-la dans un SMS au 06 28 79 43 60.':'Copie impossible ici. Appelez ou écrivez au 06 28 79 43 60.'};
 $('devis').addEventListener('change',maj);$('devis').addEventListener('submit',e=>e.preventDefault());maj();
 }</script></body></html>
