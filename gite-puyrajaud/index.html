@@ -87,10 +87,11 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--muted)}
 .lien{display:inline-block;margin-top:22px;font-weight:600}
 .reserver{background:var(--green);color:#f3eee3}
 .reserver h2{color:#fff}
-.reserver .grille{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.reserver .grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
 .reserver p{margin:16px 0 0;max-width:50ch}
 .reserver .btn{background:#f6f1e7;color:var(--green);border-color:#f6f1e7;margin-top:26px}
 .reserver .btn:hover{background:#fff;border-color:#fff}
+.demande{box-sizing:border-box;background:var(--white);color:var(--ink);border-radius:18px;padding:24px;margin-top:24px;max-width:620px;min-width:0}.demande h3{font-size:22px;color:var(--green)}.reserver .demande p{max-width:none}.demande .aide{margin:8px 0 0;color:var(--muted);font-size:15px}.demande .ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.demande label{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}.demande label span{font-weight:400;color:var(--muted)}.demande input,.demande textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1px solid #c9bda7;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px}.demande textarea{min-height:92px;resize:vertical}.demande input:focus,.demande textarea:focus{outline:3px solid rgba(36,73,63,.28);border-color:var(--green)}.demande .plein{grid-column:1/-1}.demande .case{display:flex;gap:10px;align-items:center;font-weight:500}.demande .case input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--green)}.reserver .demande .btn{background:var(--green);color:#fff;border-color:var(--green);margin-top:18px;width:100%}.reserver .demande .btn:hover{background:var(--green2);border-color:var(--green2)}.demande .msg{margin:12px 0 0;font-size:15px;color:var(--ink)}.demande .msg.err{color:#a33a1c;font-weight:600}.demande .copie{margin-left:4px;border:0;background:none;padding:0;color:var(--green);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}.reserver .ou{margin-top:22px}@media (max-width:520px){.demande{padding:20px 16px}.demande .m-plein{grid-column:1/-1}}
 .carte{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:26px}
 .carte h3{color:#fff;font-size:22px}
 .carte a{color:#fff}
@@ -129,7 +130,7 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:46px;height:46px;borde
 <p class="sous">Pas besoin de piscine, la rivière est au bout du chemin. 200 m², 4 chambres, une cour fermée et un parking privé.</p>
 <div class="actions">
 <a class="btn" href="https://www.airbnb.fr/rooms/43412024" target="_blank" rel="noopener">Voir les dates libres et les prix</a>
-<a class="btn clair" href="#contact">Poser une question</a>
+<a class="btn clair" href="#demande">Réserver en direct</a>
 </div>
 </div>
 </div>
@@ -226,9 +227,26 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:46px;height:46px;borde
 <section id="contact" class="reserver"><div class="w grille">
 <div>
 <h2>Réserver</h2>
-<p>Les dates libres et les prix sont sur notre annonce Airbnb, toujours à jour. Vous y réservez en quelques clics, avec les avis des voyageurs.</p>
-<p>Pour un groupe de plus de 10 personnes, écrivez-nous avant de réserver.</p>
-<a class="btn" href="https://www.airbnb.fr/rooms/43412024" target="_blank" rel="noopener">Voir les dates libres et les prix</a>
+<p>Deux façons de réserver. En direct avec nous, ou sur notre annonce Airbnb, où les dates libres et les prix sont toujours à jour.</p>
+<form class="demande" id="demande" novalidate>
+<h3>Demander vos dates en direct</h3>
+<p class="aide">Vous remplissez, votre messagerie s'ouvre avec la demande déjà écrite, vous l'envoyez. Nous vous répondons pour confirmer les dates et le prix. Rien n'est payé en ligne.</p>
+<div class="ch">
+<div><label for="d-arr">Arrivée</label><input id="d-arr" name="arrivee" type="date" required></div>
+<div><label for="d-dep">Départ</label><input id="d-dep" name="depart" type="date" required></div>
+<div><label for="d-ad">Adultes</label><input id="d-ad" name="adultes" type="number" min="1" max="15" value="2" inputmode="numeric" required></div>
+<div><label for="d-en">Enfants</label><input id="d-en" name="enfants" type="number" min="0" max="14" value="0" inputmode="numeric"></div>
+<label class="case plein"><input id="d-an" name="animal" type="checkbox"> Nous venons avec un animal</label>
+<div class="plein"><label for="d-nom">Nom et prénom</label><input id="d-nom" name="nom" type="text" autocomplete="name" required></div>
+<div class="m-plein"><label for="d-tel">Téléphone <span>(facultatif)</span></label><input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="m-plein"><label for="d-mail">E-mail</label><input id="d-mail" name="mail" type="email" autocomplete="email" required></div>
+<div class="plein"><label for="d-msg">Message <span>(facultatif)</span></label><textarea id="d-msg" name="message" rows="3"></textarea></div>
+</div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p class="msg" id="d-info" aria-live="polite"></p>
+</form>
+<p class="ou">Pour un groupe de plus de 10 personnes, dites-le dans votre message ou écrivez-nous avant de réserver.</p>
+<a class="btn" href="https://www.airbnb.fr/rooms/43412024" target="_blank" rel="noopener">Voir les dates libres et les prix sur Airbnb</a>
 </div>
 <div class="carte">
 <h3>Une question avant de réserver ?</h3>
@@ -249,6 +267,33 @@ dialog#lb button{position:fixed;top:14px;right:14px;width:46px;height:46px;borde
 (function(){var d=document.getElementById('lb');if(!d||!d.showModal)return;var im=d.querySelector('img'),tx=d.querySelector('p');
 document.querySelectorAll('[data-g]').forEach(function(f){f.addEventListener('click',function(){var i=f.querySelector('img');im.src=i.currentSrc.replace(/im_w=\d+/,'im_w=1440');im.alt=i.alt;tx.textContent=i.alt;d.showModal();});});
 d.addEventListener('click',function(){d.close();});})();
+</script>
+<script>
+(function(){var f=document.getElementById('demande');if(!f)return;
+var $=function(i){return document.getElementById(i)},info=$('d-info'),a=$('d-arr'),d=$('d-dep');
+function iso(x){var m=x.getMonth()+1,j=x.getDate();return x.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(j<10?'0':'')+j}
+function plus(v,n){var x=new Date(v+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)}
+var auj=iso(new Date());a.min=auj;d.min=plus(auj,1);
+a.addEventListener('change',function(){if(a.value){d.min=plus(a.value,1);if(d.value&&d.value<=a.value)d.value='';}});
+function fr(v){return new Date(v+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function court(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function pl(n,s){return n+' '+s+(n>1?'s':'')}
+f.addEventListener('submit',function(e){e.preventDefault();info.className='msg';info.textContent='';
+var nom=$('d-nom').value.trim(),mail=$('d-mail').value.trim(),tel=$('d-tel').value.trim(),mot=$('d-msg').value.trim(),ad=parseInt($('d-ad').value,10)||0,en=parseInt($('d-en').value,10)||0,err=[];
+if(!a.value||!d.value)err.push('vos dates');else if(d.value<=a.value)err.push('un départ après l\'arrivée');
+if(ad<1)err.push('au moins un adulte');
+if(!nom)err.push('votre nom');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))err.push('votre e-mail');
+if(err.length){info.className='msg err';info.textContent='Il manque '+err.join(', ')+'.';return;}
+var nuits=Math.round((new Date(d.value+'T12:00:00')-new Date(a.value+'T12:00:00'))/864e5);
+var sujet='Demande de réservation du '+court(a.value)+' au '+court(d.value);
+var texte='Bonjour,\n\nJe souhaite réserver le Gîte du Puyrajaud.\n\nArrivée : '+fr(a.value)+'\nDépart : '+fr(d.value)+' ('+pl(nuits,'nuit')+')\nPersonnes : '+pl(ad,'adulte')+(en?', '+pl(en,'enfant'):'')+'\nAnimal : '+($('d-an').checked?'oui':'non')+'\n\nNom : '+nom+'\nE-mail : '+mail+(tel?'\nTéléphone : '+tel:'')+(mot?'\n\nMessage : '+mot:'')+'\n\nPouvez-vous me dire si ces dates sont libres, et le prix ?\n\nMerci';
+var l=document.createElement('a');l.href='mailto:gite.puyrajaud@gmail.com?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(texte);document.body.appendChild(l);l.click();l.remove();
+info.textContent='Votre messagerie s\'ouvre avec la demande déjà écrite, il ne reste qu\'à l\'envoyer. Rien ne s\'ouvre ? ';
+var b=document.createElement('button');b.type='button';b.className='copie';b.textContent='Copier ma demande';
+b.addEventListener('click',function(){var ok=function(){b.textContent='Copiée. Collez-la dans un e-mail à gite.puyrajaud@gmail.com';},ko=function(){b.textContent='Écrivez-nous à gite.puyrajaud@gmail.com';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(sujet+'\n\n'+texte).then(ok,ko);}else ko();});
+info.appendChild(b);});
+})();
 </script>
 </body>
 </html>
