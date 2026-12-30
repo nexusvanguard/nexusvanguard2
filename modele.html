@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{NOM}}, les semaines libres en 2027</title>
+<meta name="description" content="Un tableau de clés à la place du calendrier. La clé est là, la semaine est libre. Décrochez-en une pour voir.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="{{MUR}}">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La clé est là, la semaine est libre">
+<meta property="og:description" content="Un tableau de clés pour {{NOM}}, à la place du calendrier. Décrochez-en une pour voir.">
+<meta property="og:image" content="https://la-cle-du-gite.pages.dev/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://la-cle-du-gite.pages.dev/{{CHEMIN}}">
+<link rel="icon" href="../a/icone.png">
+<link rel="preload" as="image" href="../a/planche_a.webp"><link rel="preload" as="image" href="../a/cle_a.webp">
+<link rel="stylesheet" href="../a/s.css">
+<style>:root{--mur:{{MUR}};--bas:{{BAS}};--filet:{{FILET}};--encre:{{ENCRE}};--clair:#f3f1e6}</style>
+</head>
+<body>
+<main>
+<section class="mur">
+  <div class="soleil" aria-hidden="true"><i></i></div>
+  <header class="entete">
+    <p class="nom">{{NOM}}</p>
+    <p class="essai">Essai préparé pour vous par Idris TOUCHE. Les semaines prises sont inventées.</p>
+  </header>
+  <div class="accueil">
+    <h1 id="titre"><span>La clé est là,</span> <span>la semaine est libre.</span></h1>
+    <p id="sous">Passez la main sur les clés, puis décrochez celle qui vous plaît.</p>
+    <div class="cote" role="group" aria-label="Qui regarde le tableau">
+      <button type="button" id="v" aria-pressed="true">Vos visiteurs</button><button type="button" id="o" aria-pressed="false">Vous</button>
+    </div>
+  </div>
+  <div class="tableau" id="tableau"></div>
+  <noscript><p>Ce tableau a besoin de JavaScript pour accrocher ses clés.</p></noscript>
+  <p class="compte" id="compte" role="status"></p>
+  <button type="button" class="son" id="son" hidden>Couper le son</button>
+</section>
+<section class="bas">
+  <p class="dit"><span>Dans les petits hôtels, on levait les yeux vers le tableau. La clé était là, la chambre était libre.</span></p>
+  <div class="trois">
+    <div><h3>Vos visiteurs</h3><p>Chaque clou est un samedi. Ils voient d'un coup d'œil ce qui reste, sans cases grises ni légende à déchiffrer.</p></div>
+    <div><h3>Vous</h3><p>Une semaine est louée, vous décrochez la clé depuis votre téléphone. Le tableau n'est relié à aucune plateforme, c'est vous qui le tenez.</p></div>
+    <div><h3>Leur demande</h3><p>Elle arrive dans votre boîte mail avec les dates déjà écrites. Vous répondez en direct, personne au milieu.</p></div>
+  </div>
+  <div class="fin">
+    <p><strong>Ce tableau vous plaît ? Répondez à mon message, c'est tout.</strong></p><p>Idris TOUCHE, NEXUS Vanguard. <a href="https://nexusvanguard.github.io/nexusvanguard2/nexus/">Voir mon travail</a>.<br>Page d'essai, ce n'est pas le site officiel de votre gîte. Je l'efface si vous me le demandez.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="d" aria-labelledby="quand">
+  <div class="fiche">
+    <div class="main"><h2 id="quand"></h2><div class="p" id="pose"></div></div>
+    <div class="papier">
+      <div id="e1">
+        <h3>Vous avez la clé en main. Il reste à prévenir {{QUI}}.</h3>
+        <form id="f">
+          <div class="champs">
+            <label class="large">Votre prénom<input name="nom" autocomplete="given-name" maxlength="40"></label>
+            <div class="combien large"><span id="cb">Vous serez combien ?</span><div class="pas" role="group" aria-labelledby="cb"><button type="button" data-n="-1" aria-label="Une personne de moins">−</button><output id="n" aria-live="polite">4</output><button type="button" data-n="1" aria-label="Une personne de plus">+</button></div></div>
+            <label class="large">Un mot, si vous voulez<textarea name="mot" maxlength="240"></textarea></label>
+          </div>
+          <div class="boutons"><button class="btn">Demander cette semaine</button><button type="button" class="l" data-rend>Raccrocher la clé</button></div>
+        </form>
+      </div>
+      <div id="e2" hidden>
+        <h3 tabindex="-1" id="vu">Et voilà ce que vous recevez.</h3>
+        <div class="mail">
+          <svg class="tampon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="1.6"/><path id="arc" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text font-family="Barlow Condensed" font-weight="600" font-size="12.5" letter-spacing="2.1" fill="currentColor"><textPath href="#arc" startOffset="3%">DEMANDE EN DIRECT</textPath></text><text x="50" y="58" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="24" fill="currentColor" id="td"></text></svg>
+          <dl><dt>De</dt><dd id="mde"></dd><dt>Objet</dt><dd id="mob"></dd></dl>
+          <p id="mco"></p>
+        </div>
+        <p class="note">C'est un essai, rien n'est parti. En vrai, ce message arrive dans votre boîte mail et vous répondez comme d'habitude.</p>
+        <div class="boutons"><button type="button" class="btn" id="garde">Laisser la semaine prise</button><button type="button" class="l" data-rend>Raccrocher la clé</button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>window.GITE={{DONNEES}}</script>
+<script src="../a/s.js"></script>
+</body>
+</html>
